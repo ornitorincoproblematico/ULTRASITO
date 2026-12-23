@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Nonno Marcello — Ristorante e rosticceria barese, San Barolo (Bari)</title>
+<meta name="description" content="Da Nonno Marcello: ristorante e rosticceria barese a San Barolo, Bari. Pizze, panzerotti, seppie ripiene e rostiti. Via Giuseppe Fanelli 211 C/D, 70125 Bari. Tel. 080 542 4478.">
+<meta property="og:title" content="Da Nonno Marcello — Bari, San Barolo">
+<meta property="og:description" content="Pranzo e cena di cucina barese e la rosticceria del banco: panzerotti, seppie ripiene, dolci della casa.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600;1,9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F0DF;
+  --paper-2:#EFE6CF;
+  --ink:#26201A;
+  --ink-soft:#5C544A;
+  --basil:#44643B;
+  --basil-deep:#334A2A;
+  --tomato:#C13A22;
+  --mustard:#DFA73B;
+  --line:rgba(38,32,26,.16);
+  --display:"Fraunces",Georgia,serif;
+  --body:"Work Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--mustard);color:var(--ink)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:clamp(20px,4.5vw,48px)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:10px 18px;z-index:99;font-size:14px}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:3px}
+
+/* ── header + awning ── */
+header.top{position:sticky;top:0;z-index:50;background:var(--paper)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand .bstar{width:17px;height:17px;color:var(--mustard);flex:none}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a.txt{display:inline-block;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
+nav.main a.txt:hover{background:var(--paper-2)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--basil);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;padding:9px 16px;border-radius:999px;transition:background .2s}
+.call:hover{background:var(--basil-deep)}
+.call svg{width:15px;height:15px;flex:none}
+.call .num{font-variant-numeric:tabular-nums}
+.awning{height:14px;background-color:var(--basil);background-image:radial-gradient(circle at 18px 0, var(--paper) 0 18px, transparent 18.5px);background-size:36px 14px;background-repeat:repeat-x}
+@media (max-width:720px){nav.main a.txt{display:none}}
+@media (max-width:560px){
+  .brand{font-size:18px}
+  .top .row{gap:10px}
+  .call{padding:9px 13px}
+  .call .num{display:none}
+}
+
+/* ── hero: gingham tablecloth ── */
+.hero{position:relative;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(68,100,59,.06) 0 26px,transparent 26px 52px),
+    repeating-linear-gradient(0deg,rgba(68,100,59,.05) 0 26px,transparent 26px 52px),
+    var(--paper);
+}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,4vw,56px);align-items:center;padding-block:clamp(52px,7vw,88px)}
+.kicker{font-family:var(--display);font-style:italic;font-weight:600;font-size:18px;color:var(--tomato);margin:0}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,10vw,104px);line-height:.96;letter-spacing:-.02em;margin:14px 0 0}
+.hero h1 .a{color:var(--ink)}
+.hero h1 .b{color:var(--basil)}
+.hero h1 .c{color:var(--tomato)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-soft);max-width:46ch;margin:20px 0 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;padding:15px 24px;border-radius:9px;transition:transform .15s,background .2s,color .2s}
+.btn.pri{background:var(--tomato);color:var(--paper)}
+.btn.pri:hover{background:#A32E1B}
+.btn.ghost{border:2px solid var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.proof{display:flex;align-items:center;gap:12px;margin-top:32px;color:var(--ink-soft);font-size:14.5px;max-width:min(100%,420px)}
+.stars{display:inline-flex;gap:2px;color:var(--mustard);flex:none}
+.stars svg{width:16px;height:16px;fill:currentColor}
+.proof b{color:var(--ink)}
+
+/* illustration column */
+.figure{position:relative;margin:0}
+.panzeretto{width:min(340px,86%);margin-inline:auto;filter:drop-shadow(0 18px 26px rgba(38,32,26,.14))}
+.fig-cap{font-family:var(--display);font-style:italic;font-weight:600;font-size:15px;color:var(--ink-soft);text-align:center;margin-top:16px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:48px}
+  .figure{order:-1;margin-bottom:8px}
+  .panzeretto{width:min(290px,78%)}
+}
+
+/* ── starburst rosette ── */
+.rosette{position:absolute;top:-30px;right:-6px;width:112px;height:112px}
+.rosette .burst{animation:spin 44s linear infinite}
+.rosette text{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.rosette{width:94px;height:94px;top:-16px}}
+
+/* ── info strip ── */
+.strip{background:var(--paper-2);border-block:1px solid var(--line)}
+.strip .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip .fact{min-width:0;padding:26px clamp(18px,3vw,34px)}
+.strip .fact + .fact{border-left:1px solid var(--line)}
+.strip .k{font-family:var(--display);font-style:italic;font-weight:600;font-size:15.5px;color:var(--tomato);margin:0 0 6px}
+.strip .v{font-weight:500;font-size:15px;line-height:1.5;margin:0}
+.strip .v a{color:var(--basil);text-decoration:none;font-weight:700}
+.strip .v a:hover{text-decoration:underline}
+@media (max-width:820px){
+  .strip .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .strip .fact:nth-child(3){border-left:0}
+  .strip .fact:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:480px){
+  .strip .grid{grid-template-columns:minmax(0,1fr)}
+  .strip .fact{border-left:0!important;border-top:1px solid var(--line)}
+  .strip .fact:first-child{border-top:0}
+}
+
+/* ── section shared ── */
+section{padding-block:clamp(60px,8.5vw,104px)}
+section .kick{font-family:var(--display);font-style:italic;font-weight:600;font-size:18px;color:var(--tomato);margin:0 0 12px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,44px);letter-spacing:-.015em;line-height:1.06;margin:0}
+.sec-head{margin-bottom:42px;max-width:62ch}
+.sec-head p{color:var(--ink-soft);margin:14px 0 0;font-size:17.5px}
+
+/* hand-drawn wavy underline */
+.wavy{position:relative;display:inline-block}
+.wavy svg{position:absolute;left:0;right:0;width:100%;height:.32em;margin:0;color:var(--tomato)}
+
+/* ── menu tabs ── */
+#menu{background:var(--paper)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:38px}
+.tab{appearance:none;border:0;background:transparent;font-family:var(--display);font-weight:600;font-size:17.5px;color:var(--ink-soft);padding:12px 20px;cursor:pointer;position:relative}
+.tab:hover{color:var(--ink)}
+.tab::after{content:"";position:absolute;left:20px;right:20px;bottom:-2px;height:4px;background:var(--tomato);border-radius:4px 4px 0 0;transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.menu-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;min-width:0}
+.menu-panel[hidden]{display:none}
+@media (max-width:760px){.menu-panel{grid-template-columns:minmax(0,1fr)}}
+.dish{min-width:0;padding-block:15px;border-bottom:1px solid var(--line)}
+.dish .top-line{display:flex;align-items:baseline;gap:10px}
+.dish .name{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.dish .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:24px}
+.dish .price{font-family:var(--display);font-weight:700;font-size:18px;color:var(--basil);white-space:nowrap}
+.dish .desc{color:var(--ink-soft);font-size:15px;margin:5px 0 0;max-width:48ch}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.badge.forno{background:#F2E3BC;color:#7A5B12}
+.badge.classico{background:#E3E9DB;color:var(--basil)}
+.badge.mare{background:#F5D9D0;color:var(--tomato)}
+.badge.giorno{background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line)}
+.menu-note{margin-top:38px;display:flex;align-items:center;gap:12px;color:var(--ink-soft);font-size:14.5px}
+.menu-note svg{width:17px;height:17px;color:var(--tomato);flex:none}
+
+/* ── story ── */
+#storia{background:var(--basil-deep);color:var(--paper)}
+#storia .kick{color:var(--mustard)}
+#storia h2 .wavy svg{color:var(--mustard)}
+#storia p{color:rgba(247,240,223,.86);max-width:58ch;font-size:17.5px}
+.storia-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px);align-items:start}
+@media (max-width:820px){.storia-grid{grid-template-columns:minmax(0,1fr)}}
+.pull{margin:0;padding:26px 0;border-top:2px solid rgba(223,167,59,.55);font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(21px,2.4vw,26px);line-height:1.4}
+.pull cite{display:block;margin-top:14px;font-style:normal;font-family:var(--body);font-weight:500;font-size:14.5px;color:rgba(247,240,223,.62)}
+.tags{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{font-size:14px;font-weight:600;border:1.5px solid rgba(247,240,223,.42);border-radius:999px;padding:7px 16px}
+.tags li:hover{border-color:var(--mustard)}
+
+/* ── hours & map ── */
+#dove{background:var(--paper)}
+.info-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(34px,4vw,64px);align-items:start}
+@media (max-width:820px){.info-2{grid-template-columns:minmax(0,1fr)}}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.chiuso td{color:var(--tomato);font-weight:600}
+.hours tr.today td{background:var(--paper-2)}
+.hours tr.today td:first-child{font-weight:700}
+.open-now{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px}
+.open-now .pip{width:9px;height:9px;border-radius:50%}
+.open-now.on{background:#E4EAD8;color:var(--basil)}
+.open-now.on .pip{background:var(--basil);animation:pulse 2s ease infinite}
+.open-now.off{background:var(--paper-2);color:var(--ink-soft)}
+.open-now.off .pip{background:#B4A99A}
+@keyframes pulse{50%{opacity:.35}}
+.hint{color:var(--ink-soft);font-size:14.5px;max-width:42ch;margin:14px 0 0}
+.map-frame{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:12px;background:#e9e2d2}
+.map-cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--ink-soft)}
+.map-cap .lbl{font-size:13.5px}
+.map-cap a{color:var(--basil);font-weight:700;text-decoration:none}
+.map-cap a:hover{text-decoration:underline}
+.map-cap .mlinks{display:flex;gap:20px}
+
+/* ── footer ── */
+footer{background:var(--ink);color:var(--paper)}
+footer .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:52px}
+@media (max-width:760px){footer .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:480px){footer .grid{grid-template-columns:minmax(0,1fr)}}
+footer .b{font-family:var(--display);font-weight:700;font-size:24px}
+footer .fcol strong{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:rgba(247,240,223,.55);margin-bottom:8px}
+footer p{margin:10px 0 0;font-size:14.5px;color:rgba(247,240,223,.75);max-width:40ch}
+footer a{color:var(--mustard);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .base{border-top:1px solid rgba(247,240,223,.15);padding-block:20px;font-size:13px;color:rgba(247,240,223,.5);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ── entrance + reduced motion ── */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hx{animation:rise .55s ease both}
+.hx:nth-child(2){animation-delay:.08s}
+.hx:nth-child(3){animation-delay:.16s}
+.hx:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hx{animation:none;opacity:1;transform:none}
+  .rosette .burst,.open-now.on .pip{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Vai al contenuto</a>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#top">
+      <svg class="bstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 6.2 6.4.5-4.9 4.2 1.5 6.3L12 15.8l-5.6 3.4 1.5-6.3L3 8.7l6.4-.5z"/></svg>
+      Da Nonno Marcello
+    </a>
+    <nav class="main" aria-label="Sezioni">
+      <a class="txt" href="#menu">La carta</a>
+      <a class="txt" href="#storia">La casa</a>
+      <a class="txt" href="#dove">Orari e mappa</a>
+      <a class="call" href="tel:+390805424478" aria-label="Chiama Da Nonno Marcello: 080 542 4478">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">080 542 4478</span>
+      </a>
+    </nav>
+  </div>
+  <div class="awning" aria-hidden="true"></div>
+</header>
+
+<main id="content">
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker hx">Ristorante e rosticceria barese — San Barolo</p>
+      <h1 class="hx"><span class="a">Da</span> <span class="b">Nonno</span> <span class="c">Marcello</span></h1>
+      <p class="lead hx">Pranzo e cena di cucina barese, e di sera la rosticceria del banco: panzerotti appena fritti, seppie ripiene e i dolci della casa. La tavola di quartiere, come a casa di un nonno.</p>
+      <div class="cta-row hx">
+        <a class="btn pri" href="tel:+390805424478">Prenota al telefono</a>
+        <a class="btn ghost" href="#menu">Vieni al banco</a>
+      </div>
+      <p class="proof hx">
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.77l-5 4.87 1.18 6.88L12 18.27l-6.18 3.25L7 14.64 2 9.77l6.91-1.51z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.77l-5 4.87 1.18 6.88L12 18.27l-6.18 3.25L7 14.64 2 9.77l6.91-1.51z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.77l-5 4.87 1.18 6.88L12 18.27l-6.18 3.25L7 14.64 2 9.77l6.91-1.51z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.77l-5 4.87 1.18 6.88L12 18.27l-6.18 3.25L7 14.64 2 9.77l6.91-1.51z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.77l-5 4.87 1.18 6.88L12 18.27l-6.18 3.25L7 14.64 2 9.77l6.91-1.51z"/></svg>
+        </span>
+        <span><b>4,5 / 5</b> su Google · oltre 1.300 recensioni</span>
+      </p>
+    </div>
+
+    <figure class="figure hx">
+      <div class="rosette" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <g class="burst" style="transform-origin:50px 50px">
+            <polygon style="fill:var(--mustard)" points="98,50 89.2,57.8 94.3,68.4 83.3,72.2 83.9,83.9 72.2,83.3 68.4,94.3 57.8,89.2 50,98 42.2,89.2 31.6,94.3 27.8,83.3 16.1,83.9 16.7,72.2 5.7,68.4 10.8,57.8 2,50 10.8,42.2 5.7,31.6 16.7,27.8 16.1,16.1 27.8,16.7 31.6,5.7 42.2,10.8 50,2 57.8,10.8 68.4,5.7 72.2,16.7 83.9,16.1 83.3,27.8 94.3,31.6 89.2,42.2"/>
+            <circle cx="50" cy="50" r="34" fill="none" style="stroke:var(--ink)" stroke-width="1.2" stroke-dasharray="3 4"/>
+          </g>
+          <text x="50" y="46.5" text-anchor="middle">BARI</text>
+          <text x="50" y="59" text-anchor="middle" style="font-size:9.5px">SAN BAROLO</text>
+        </svg>
+      </div>
+      <svg class="panzeretto" viewBox="0 0 360 320" role="img" aria-label="Disegno di un panzerotto dorato su un piatto bianco, con una fetta di pomodoro, una foglia di basilico e una forchetta">
+        <!-- plate -->
+        <ellipse cx="180" cy="252" rx="150" ry="34" fill="#D8CFB8" opacity=".45"/>
+        <ellipse cx="180" cy="248" rx="140" ry="30" fill="#FFFFFF" stroke="rgba(38,32,26,.18)" stroke-width="2"/>
+        <ellipse cx="180" cy="246" rx="104" ry="19" fill="#F1EDDE"/>
+        <!-- shadow of panzerotto on plate -->
+        <ellipse cx="160" cy="244" rx="86" ry="13" fill="#26201A" opacity=".10"/>
+        <!-- panzerotto: fried half-moon -->
+        <path d="M72 240 Q74 122 160 122 Q246 122 248 240 Z" fill="#DFA73B"/>
+        <path d="M96 236 Q104 148 160 148 Q198 148 214 200" fill="none" stroke="#EFC979" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+        <!-- crimped seam -->
+        <path d="M72 240 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 L248 244 L72 244 Z" fill="#C98E2C"/>
+        <path d="M72 242 h176" stroke="#B27A20" stroke-width="2" opacity=".55"/>
+        <!-- fried spots -->
+        <ellipse cx="120" cy="172" rx="9" ry="6" fill="#B9791F" opacity=".5" transform="rotate(-14 120 172)"/>
+        <ellipse cx="170" cy="148" rx="8" ry="5" fill="#B9791F" opacity=".45" transform="rotate(8 170 148)"/>
+        <ellipse cx="214" cy="184" rx="10" ry="6" fill="#B9791F" opacity=".5" transform="rotate(18 214 184)"/>
+        <ellipse cx="140" cy="206" rx="7" ry="5" fill="#8F5E14" opacity=".4" transform="rotate(-24 140 206)"/>
+        <ellipse cx="192" cy="220" rx="9" ry="5" fill="#8F5E14" opacity=".35" transform="rotate(10 192 220)"/>
+        <!-- tomato wedge -->
+        <path d="M262 230 L300 202 L306 224 Q286 240 262 230 Z" fill="#C13A22"/>
+        <path d="M268 228 L296 209" stroke="#E58B74" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="286" cy="222" rx="5" ry="3" fill="#F0A48F" opacity=".8"/>
+        <!-- basil leaf -->
+        <path d="M288 186 C304 158 334 154 346 172 C338 200 308 206 288 186 Z" fill="#44643B"/>
+        <path d="M292 186 C312 174 330 170 342 173" stroke="#33452C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- fork -->
+        <g transform="translate(44,164) rotate(22)">
+          <rect x="16" y="22" width="9" height="56" rx="4.5" fill="#8F8678"/>
+          <rect x="3" y="13" width="36" height="10" rx="5" fill="#B4AA9B"/>
+          <rect x="4.5" y="0" width="5" height="17" rx="2.5" fill="#B4AA9B"/>
+          <rect x="13.5" y="0" width="5" height="17" rx="2.5" fill="#B4AA9B"/>
+          <rect x="22.5" y="0" width="5" height="17" rx="2.5" fill="#B4AA9B"/>
+          <rect x="31.5" y="0" width="5" height="17" rx="2.5" fill="#B4AA9B"/>
+        </g>
+      </svg>
+      <figcaption class="fig-cap">Il panzerotto — il rito del quartiere</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ INFO STRIP ═══ -->
+<div class="strip">
+  <div class="wrap grid">
+    <div class="fact">
+      <p class="k">Dove siamo</p>
+      <p class="v">Via Giuseppe Fanelli 211 C/D<br>70125 Bari — San Barolo</p>
+    </div>
+    <div class="fact">
+      <p class="k">Orari</p>
+      <p class="v">Lun–Sab: pranzo 12:00–15:30, cena 19:15–23:00<br>Domenica chiuso</p>
+    </div>
+    <div class="fact">
+      <p class="k">Telefono</p>
+      <p class="v"><a href="tel:+390805424478">080 542 4478</a><br>per tavoli e la rosticceria da portare a casa</p>
+    </div>
+    <div class="fact">
+      <p class="k">La casa</p>
+      <p class="v">Prima il pranzo, poi la rosticceria — i classici baresi</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MENU ═══ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">La carta</p>
+      <h2>I piatti di casa</h2>
+      <p>Pochi piatti, quelli di sempre: i classici baresi, la rosticceria del banco e i dolci che chiudono la tavola.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Categorie del menù">
+      <button class="tab" role="tab" id="tab-classici" aria-controls="panel-classici" aria-selected="true">I classici baresi</button>
+      <button class="tab" role="tab" id="tab-rosticceria" aria-controls="panel-rosticceria" aria-selected="false" tabindex="-1">Dalla rosticceria</button>
+      <button class="tab" role="tab" id="tab-dolci" aria-controls="panel-dolci" aria-selected="false" tabindex="-1">I dolci</button>
+    </div>
+
+    <div class="menu-panel" role="tabpanel" id="panel-classici" aria-labelledby="tab-classici">
+      <div class="dish">
+        <div class="top-line"><span class="name">Panzerotto classico</span><span class="badge classico">classico</span><span class="dots" aria-hidden="true"></span><span class="price">4 €</span></div>
+        <p class="desc">La pasta fritta appena dorata, dentro pomodoro e mozzarella. Il rito del quartiere, da mangiare in piedi al banco.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Panzerotto salsiccia e friarielli</span><span class="dots" aria-hidden="true"></span><span class="price">5 €</span></div>
+        <p class="desc">L'abbinamento barese per antonomasia: salsiccia e friarielli nella pasta fritta.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Seppie ripiene</span><span class="badge classico">classico</span><span class="dots" aria-hidden="true"></span><span class="price">12 €</span></div>
+        <p class="desc">Quello che le recensioni citano sempre: seppie piene, pomodoro e prezzemolo.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Orecchiette con salsiccia</span><span class="dots" aria-hidden="true"></span><span class="price">9 €</span></div>
+        <p class="desc">Pasta secca, salsiccia e pomodoro: il pranzo di sempre, senza modifiche.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Frittura mista di mare</span><span class="badge mare">mare</span><span class="dots" aria-hidden="true"></span><span class="price">10 €</span></div>
+        <p class="desc">Calamari, alici e gamberetti, fritti all'ultimo minuto con un'arancia da spremere.</p>
+      </div>
+    </div>
+
+    <div class="menu-panel" role="tabpanel" id="panel-rosticceria" aria-labelledby="tab-rosticceria" hidden>
+      <div class="dish">
+        <div class="top-line"><span class="name">Fritti baresi</span><span class="dots" aria-hidden="true"></span><span class="price">8 €</span></div>
+        <p class="desc">Il mix del banco: polpetti, calamari, olive e la sorpresa della giornata.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Sfogliatelle al forno</span><span class="badge forno">forno</span><span class="dots" aria-hidden="true"></span><span class="price">6 €</span></div>
+        <p class="desc">Fragranti, ripiene di crema: le sfornano appena le ordini.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">La pietanza del giorno</span><span class="badge giorno">del giorno</span><span class="dots" aria-hidden="true"></span><span class="price">12 €</span></div>
+        <p class="desc">Cambia ogni giorno: la vedi scritta al banco, e la cucina te la conferma al momento.</p>
+      </div>
+    </div>
+
+    <div class="menu-panel" role="tabpanel" id="panel-dolci" aria-labelledby="tab-dolci" hidden>
+      <div class="dish">
+        <div class="top-line"><span class="name">Tiramisù della casa</span><span class="badge classico">classico</span><span class="dots" aria-hidden="true"></span><span class="price">4 €</span></div>
+        <p class="desc">Panna, savoiardi e caffè: il finale che le recensioni chiedono da solo.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Bombolone caldo</span><span class="dots" aria-hidden="true"></span><span class="price">3 €</span></div>
+        <p class="desc">Morbido, ripieno di crema, appena uscito dal fritto. Da dividere, se ce ne è.</p>
+      </div>
+      <div class="dish">
+        <div class="top-line"><span class="name">Frangipane</span><span class="dots" aria-hidden="true"></span><span class="price">3,50 €</span></div>
+        <p class="desc">La crostata della domenica: frolla, frangipane e amarene.</p>
+      </div>
+    </div>
+
+    <p class="menu-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      Menù di esempio — i piatti e i prezzi vanno confermati con il locale.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ STORIA ═══ -->
+<section id="storia">
+  <div class="wrap storia-grid">
+    <div>
+      <p class="kick">La storia</p>
+      <h2>La casa del <span class="wavy">nonno<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C15 2, 27 11, 39 6 S 63 2, 75 7 S 105 10, 117 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h2>
+      <p style="margin-top:22px">Da Nonno Marcello è un pezzo di San Barolo: una rosticceria e ristorante di famiglia, cucina barese dal pranzo alla sera. Pizze, panzerotti, rostiti e i piatti di sempre, fatti senza fretta.</p>
+      <p style="margin-top:16px">I tavoli sono come quelli di un tempo: tovaglia a quadretti, il banco vicino alla cucina, i dolci della casa che escono col caffè. Chi entra riconosce subito l'odore di casa: olio, frittura e pomodoro.</p>
+      <ul class="tags" aria-label="Cose che ci definiscono">
+        <li>Cucina barese</li>
+        <li>Panzerotti</li>
+        <li>Rosticceria</li>
+        <li>Pizze e rostiti</li>
+        <li>Dal pranzo alla sera</li>
+      </ul>
+    </div>
+    <div>
+      <blockquote class="pull">
+        «Prima il pranzo, poi la sera. Al banco si ordinano i panzerotti caldi, in sala si resta un po'.»
+        <cite>— come si mangia da Nonno Marcello</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ORARI & MAPPA ═══ -->
+<section id="dove">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Orari e mappa</p>
+      <h2>Quando ci trovate, e dove</h2>
+    </div>
+    <div class="info-2">
+      <div>
+        <table class="hours" aria-label="Orari di apertura">
+          <tr><td>Lunedì</td><td>12:00–15:30 e 19:15–23:00</td></tr>
+          <tr><td>Martedì</td><td>12:00–15:30 e 19:15–23:00</td></tr>
+          <tr><td>Mercoledì</td><td>12:00–15:30 e 19:15–23:00</td></tr>
+          <tr><td>Giovedì</td><td>12:00–15:30 e 19:15–23:00</td></tr>
+          <tr><td>Venerdì</td><td>12:00–15:30 e 19:15–23:00</td></tr>
+          <tr><td>Sabato</td><td>12:00–15:30 e 19:15–23:45</td></tr>
+          <tr class="chiuso"><td>Domenica</td><td>Chiuso</td></tr>
+        </table>
+        <p class="open-now" id="openNow" aria-live="polite"></p>
+        <p class="hint">Negli orari dei giorni di festa può succedere di tutto: una telefonata evita il viaggio a vuoto.</p>
+      </div>
+      <div>
+        <iframe class="map-frame"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=41.1003%2C16.8804%2C41.1057%2C16.8876&amp;layer=mapnik&amp;marker=41.1030%2C16.8840"
+          title="Mappa indicativa: Da Nonno Marcello, Via Giuseppe Fanelli 211 C/D, zona San Barolo (Bari)"
+          loading="lazy"></iframe>
+        <div class="map-cap">
+          <span class="lbl">Mappa indicativa — Via Giuseppe Fanelli 211 C/D, 70125 Bari</span>
+          <span class="mlinks">
+            <a href="https://www.google.com/maps/place/?q=place_id:ChIJNThXwk3oRxMR55f5WgHv2T4" target="_blank" rel="noopener">Indicazioni stradali</a>
+            <a href="https://www.google.com/maps/place/?q=place_id:ChIJNThXwk3oRxMR55f5WgHv2T4" target="_blank" rel="noopener">Foto e recensioni</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="b">Da Nonno Marcello</div>
+        <p>Ristorante e rosticceria barese a San Barolo, Bari. Pranzo, cena e la rosticceria del banco.</p>
+      </div>
+      <div class="fcol">
+        <strong>Contatti</strong>
+        <p>Via Giuseppe Fanelli 211 C/D<br>70125 Bari (BA)</p>
+        <p><a href="tel:+390805424478">080 542 4478</a></p>
+      </div>
+      <div class="fcol">
+        <strong>Orari</strong>
+        <p>Lun–Sab: 12:00–15:30 e 19:15–23:00<br>Sabato fino a 23:45 · domenica chiuso</p>
+      </div>
+      <div class="fcol">
+        <strong>Su Google</strong>
+        <p><a href="https://www.google.com/maps/place/?q=place_id:ChIJNThXwk3oRxMR55f5WgHv2T4" target="_blank" rel="noopener">Foto e recensioni</a></p>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Da Nonno Marcello · Bari</span>
+      <span>Sito dimostrativo: orari e menù da confermare con il locale</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── tabs (keyboard: arrow keys, home/end) ── */
+(function(){
+  const tabs=[...document.querySelectorAll('.tab')];
+  function activate(tab){
+    tabs.forEach(t=>{
+      const on=t===tab;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>activate(t));
+    t.addEventListener('keydown',e=>{
+      let n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(e.key==='Home')n=tabs[0];
+      else if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();activate(n);}
+    });
+  });
+})();
+
+/* ── open/closed now (Lun–Sab: pranzo 12:00–15:30, cena 19:15–23:00, sabato fino a 23:45; domenica chiuso) ── */
+(function(){
+  const el=document.getElementById('openNow');
+  function calc(){
+    const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+    let open=false;
+    if(d>=1&&d<=6&&h>=12&&h<15.5)open=true;                       // pranzo Lun–Sab
+    if(d===6){ if(h>=19.25&&h<23.75)open=true; }                    // cena sabato fino a 23:45
+    else if(d>=1&&d<=5){ if(h>=19.25&&h<23)open=true; }             // cena Lun–Ven fino a 23:00
+    el.className='open-now '+(open?'on':'off');
+    el.innerHTML='<span class="pip" aria-hidden="true"></span>'+(open?'Adesso siamo aperti':'Adesso siamo chiusi');
+  }
+  calc();
+  /* riga "oggi" nella tabella (domenica = riga 6) */
+  const rows=[...document.querySelectorAll('.hours tr')];
+  const rowIdx=(new Date().getDay()+6)%7;
+  if(rows[rowIdx]){rows[rowIdx].classList.add('today');}
+  setInterval(calc,60000); // ricalcola ogni minuto
+})();
+</script>
+</body>
+</html>
