@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caffè Ciaia - Un caffè genuino nel cuore della città">
+  <title>Caffè Ciaia | Caffè</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       CONFIGURAZIONE COLORI E TEMA — Calmo, da caffè
+       Modifica questi valori per cambiare l'aspetto del sito.
+       Materiali: carta crema, legno chiaro, argilla morbida.
+       ========================================= */
+    :root {
+      --bg: #faf7f2;        /* carta crema, fondo pagina */
+      --panel: #f2ebe0;    /* pannello crema leggermente più scuro */
+      --ink: #3a3228;      /* marrone caldo, testo su crema */
+      --muted: #8c7c68;    /* marrone opacizzato */
+      --accent: #a66a4f;   /* argilla / terracotta morbida */
+      --accent-hover: #8f5942;
+      --beige: #efe6d9;    /* carta stampa */
+      --carta-ink: #3a3228;/* inchiostro su carta */
+      --carta-filo: #d8cdbc;/* hairline su carta */
+      --border: #e2d8ca;   /* hairline su crema */
+      --seal: #a66a4f;     /* timbri in argilla */
+      --radius: 12px;
+      --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.02em;
+    }
+    /* === Modalità calma: nessun motivo orientale, testo orizzontale === */
+
+/* Testo in stampatello, dimensioni leggibili */
+.han {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Marca hero: nome del caffè in grassetto orizzontale */
+.hero-mark {
+  position: absolute;
+  z-index: 1;
+  right: clamp(24px, 9vw, 130px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  writing-mode: horizontal-tb;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 48px);
+  line-height: 1.1;
+  color: var(--accent);
+  opacity: 0.9;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+/* Testo normale, dimensioni leggibili */
+.v-text {
+  position: relative;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  letter-spacing: normal;
+  color: var(--muted);
+  opacity: 0.7;
+  user-select: none;
+  pointer-events: none;
+  z-index: auto;
+  display: inline-block;
+}
+.v-text.dark { color: #6f6455; opacity: 0.8; }
+
+        .filosofia-photos { overflow: visible; }
+    .photo-seal {
+      position: absolute;
+      top: -26px;
+      right: -14px;
+      z-index: 4;
+      background: var(--seal);
+      color: var(--beige);
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35), 0 0 0 4px rgba(176, 51, 40, 0.22);
+    }
+
+    /* Texture lacca scura per la sezione menu (più scura del background) */
+    .menu-section {
+      position: relative;
+      background-color: #0e0b08;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(241, 232, 212, 0.03) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(241, 232, 212, 0.03) 0 1px, transparent 1px 28px);
+    }
+
+    /* Focus da tastiera visibile su tutto il sito */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Rispetto di prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-mark { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* ---- Navbar ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: auto;
+      color: var(--ink);
+    }
+
+    /* Logo: icona + nome */
+    .logo .logo-seal {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: var(--beige);
+      font-family: 'Inter', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .logo .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(18px, 2.4vw, 40px);
+      list-style: none;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.4s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn-prenota {
+      background: var(--beige);
+      color: #2a261e;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-left: clamp(12px, 1.6vw, 28px);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-prenota:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      position: relative;
+      margin: 112px 24px 24px;
+      height: calc(100vh - 136px);
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-color: #0e0d0b;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,14,11,0.62) 0%, rgba(18,14,11,0.45) 45%, rgba(20,16,13,0.85) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 1100px;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .hero-kicker {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: clamp(38px, 7vw, 78px);
+      line-height: 1.08;
+      margin-bottom: 24px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(245, 240, 232, 0.85);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero {
+      padding: 15px 34px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--beige);
+      color: #2a261e;
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(20,16,13,0.25);
+      color: var(--ink);
+      border: 1px solid rgba(245,240,232,0.55);
+      backdrop-filter: blur(4px);
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ---- Sezioni ---- */
+    .section {
+      padding: 120px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-kicker {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      color: var(--ink);
+      max-width: 700px;
+      margin: 0 auto 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ---- Filosofia / Chi Siamo ---- */
+    .filosofia-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .filosofia-text .section-kicker {
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .filosofia-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      line-height: 1.08;
+      margin: 0 0 26px;
+      color: var(--beige);
+      letter-spacing: 0.01em;
+    }
+
+    .filosofia-text p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+
+    .filosofia-signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .filosofia-photos {
+      position: relative;
+      height: 480px;
+    }
+
+    .filosofia-photos img {
+      position: absolute;
+      border-radius: var(--radius);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .foto-principale {
+      width: 68%;
+      height: 72%;
+      top: 0;
+      left: 0;
+      z-index: 2;
+    }
+
+    .foto-secondaria {
+      width: 58%;
+      height: 62%;
+      bottom: 0;
+      right: 0;
+      z-index: 1;
+      transform: rotate(-90deg);
+      transform-origin: bottom right;
+    }
+
+    /* ---- Menu ---- */
+    .menu-section .section-kicker { color: var(--muted); }
+    .menu-section .section-title { color: var(--ink); }
+    .menu-section .section-subtitle { color: var(--muted); }
+
+    .menu-categories {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .menu-tab {
+      padding: 11px 24px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .menu-tab:hover {
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+    .menu-tab.active {
+      background: var(--seal);
+      color: var(--beige);
+      border-color: var(--seal);
+    }
+
+    .menu-grid:not(.active) { display: none; }
+    .menu-grid.active { display: grid; }
+
+    /* La scheda menu è una carta riso stampata sul tavolo in lacca */
+    .menu-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: stretch;
+      max-width: 1080px;
+      margin: 0 auto;
+      border: 1px solid var(--carta-filo);
+      border-radius: 20px;
+      background: var(--beige);
+      color: var(--carta-ink);
+      padding: 40px;
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .menu-card-photo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card-photo img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #3a3026;
+    }
+
+    .menu-card-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #6f6455;
+      line-height: 1.6;
+      margin-top: 20px;
+      max-width: 320px;
+    }
+
+    .menu-card-list {
+      padding: 6px 4px 4px 12px;
+    }
+
+    .menu-card-kicker {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6f6455;
+      padding-bottom: 16px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--carta-filo);
+    }
+
+    .menu-sottocategoria {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a7c64;
+      margin: 26px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--carta-filo);
+    }
+
+    /* Lista piatti in stile carta stampata, su due colonne.
+       Kicker e sottocategorie attraversano entrambe le colonne. */
+    .menu-card-list {
+      columns: 2;
+      column-gap: 44px;
+    }
+    .menu-card-kicker, .menu-sottocategoria {
+      column-span: all;
+    }
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 22px;
+      break-inside: avoid;
+    }
+
+    .menu-item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--carta-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-dots {
+      flex: 1;
+      height: 0.5em;
+      align-self: center;
+      border-bottom: 1.5px dotted var(--carta-filo);
+    }
+
+    .menu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--seal);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 13.5px;
+      color: #6f6455;
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    .menu-star {
+      color: var(--seal);
+      margin-left: 6px;
+      font-size: 13px;
+    }
+
+    /* ---- Recensioni ---- */
+    .reviews-section {
+      background: var(--bg);
+    }
+
+    .reviews-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .review-card {
+      background: var(--panel);
+      padding: 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .review-stars {
+      color: var(--seal);
+      font-size: 17px;
+      letter-spacing: 3px;
+      margin-bottom: 2px;
+    }
+
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .review-meta span { white-space: nowrap; }
+
+    .review-text {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      opacity: 0.85;
+    }
+
+    .review-voti {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-voto {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .review-voto b { color: var(--ink); }
+
+    .review-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .review-btn:hover {
+      border-color: var(--muted);
+      color: var(--ink);
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background: rgba(176, 51, 40, 0.12);
+      border: 1px solid rgba(176, 51, 40, 0.3);
+      flex-shrink: 0;
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .review-author-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-author-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .review-author-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ---- Contatti / Mappa ---- */
+    .contatti-section {
+      background: var(--panel);
+    }
+
+    .contatti-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contatti-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contatti-card {
+      border-radius: 20px;
+      padding: 32px;
+      color: #fff;
+    }
+
+    .indirizzo-card {
+      background: #43302a;
+    }
+
+    /* Gli orari sono una carta riso stampata: inchiostro su carta,
+       hairline su carta — lo stesso materiale della scheda menu. */
+    .orari-card {
+      background: var(--beige);
+      color: var(--carta-ink);
+      border: 1px solid var(--carta-filo);
+    }
+    .orari-card .card-header { color: var(--carta-ink); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--seal);
+    }
+    .orari-card .card-icon { color: var(--seal); }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .contact-line svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--ink);
+      opacity: 0.7;
+    }
+
+    .contact-note {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .orario-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--carta-filo);
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .orario-row:last-child { border-bottom: none; }
+
+    .orario-row span:last-child { color: #4a4030; }
+    .orario-row.chiuso span:last-child { color: var(--seal); font-weight: 600; }
+
+    .map-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      min-height: 520px;
+    }
+
+    .map-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .map-address-overlay {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(20, 16, 13, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.5;
+      z-index: 5;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      background: #0f0c09;
+      padding: 80px 40px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .footer-logo small {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .footer-seal {
+      width: 44px;
+      height: 44px;
+      background: var(--seal);
+      color: var(--beige);
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      box-shadow: 0 0 0 3px rgba(176, 51, 40, 0.18);
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .btn-prenota { padding: 10px 18px; font-size: 11px; margin-right: 14px; }
+
+      .hero { margin: 84px 12px 12px; height: calc(100vh - 96px); border-radius: 20px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 15px; margin-bottom: 32px; }
+      .btn-hero { padding: 13px 26px; }
+      .hero-mark { right: 12px; }
+
+      .filosofia-grid { grid-template-columns: 1fr; gap: 40px; }
+      .filosofia-text h2 { font-size: 40px; }
+
+      .filosofia-photos { height: 460px; }
+      .foto-principale { width: 74%; height: 56%; }
+      .foto-secondaria { width: 66%; height: 50%; }
+
+      .menu-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+      .menu-card-photo img { height: 380px; }
+      .menu-card-list { padding-left: 0; columns: 1; }
+
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      .contatti-wrapper { grid-template-columns: 1fr; gap: 32px; }
+      .map-wrapper { min-height: 380px; }
+    }
+
+    body.force-mobile nav { padding: 16px 24px; }
+    body.force-mobile .nav-links { display: none; }
+    body.force-mobile .mobile-menu-btn { display: block; }
+    body.force-mobile .hero { margin: 84px 12px 12px; height: calc(100vh - 96px); border-radius: 20px; }
+    body.force-mobile .hero h1 { font-size: 34px; }
+    body.force-mobile .hero p { font-size: 15px; margin-bottom: 32px; }
+    body.force-mobile .btn-hero { padding: 13px 26px; }
+    body.force-mobile .hero-mark { right: 12px; }
+    body.force-mobile .filosofia-grid { grid-template-columns: 1fr; gap: 40px; }
+    body.force-mobile .filosofia-text h2 { font-size: 40px; }
+    body.force-mobile .filosofia-photos { height: 460px; }
+    body.force-mobile .foto-principale { width: 74%; height: 56%; }
+    body.force-mobile .foto-secondaria { width: 66%; height: 50%; }
+    body.force-mobile .menu-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+    body.force-mobile .menu-card-photo img { height: 380px; }
+    body.force-mobile .menu-card-list { padding-left: 0; columns: 1; }
+    body.force-mobile .reviews-grid { grid-template-columns: 1fr; }
+    body.force-mobile .contatti-wrapper { grid-template-columns: 1fr; gap: 32px; }
+    body.force-mobile .map-wrapper { min-height: 380px; }
+
+    @media (max-width: 768px) {
+      body.force-desktop nav { padding: 24px 40px; }
+      body.force-desktop .nav-links {
+        display: flex;
+        gap: 40px;
+        position: static;
+        background: none;
+        padding: 0;
+        border-top: none;
+      }
+      body.force-desktop .mobile-menu-btn { display: none; }
+      body.force-desktop .btn-prenota { padding: 12px 28px; font-size: 13px; margin-right: 0; }
+      body.force-desktop .hero {
+        margin: 112px 24px 24px;
+        height: calc(100vh - 136px);
+        min-height: 560px;
+        border-radius: 24px;
+      }
+      body.force-desktop .hero h1 { font-size: 56px; }
+      body.force-desktop .hero p { font-size: 16px; margin-bottom: 40px; }
+      body.force-desktop .btn-hero { padding: 15px 34px; }
+      body.force-desktop .hero-mark { right: clamp(24px, 9vw, 130px); }
+      body.force-desktop .filosofia-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+      body.force-desktop .filosofia-text h2 { font-size: 46px; }
+      body.force-desktop .filosofia-photos { height: 560px; }
+      body.force-desktop .foto-principale { width: 60%; height: 74%; }
+      body.force-desktop .foto-secondaria { width: 56%; height: 68%; }
+      body.force-desktop .menu-card { grid-template-columns: 0.85fr 1.15fr; gap: 48px; padding: 40px; }
+      body.force-desktop .menu-card-list { padding-left: 12px; columns: 2; column-gap: 44px; }
+      body.force-desktop .reviews-grid { grid-template-columns: 1fr 1fr; }
+      body.force-desktop .contatti-wrapper { grid-template-columns: 430px 1fr; gap: 32px; }
+      body.force-desktop .map-wrapper { min-height: 520px; }
+    }
+
+    /* ---- Reveal on scroll ---- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- View switcher (mobile / desktop preview) ---- */
+    .view-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1200;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 50px;
+      background: rgba(20, 16, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      transition: var(--transition);
+    }
+    .view-toggle:hover { background: #241e18; transform: translateY(-2px); }
+    .view-toggle svg { width: 16px; height: 16px; }
+
+    body.force-mobile nav { padding: 16px 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#home" class="logo" id="navLogo">
+      <!-- Rimuovere la composizione timbro+nome e decommentare la riga
+           quando esisterà un file logo reale (images/logo.png):
+      <img src="images/logo.png" alt="Logo del ristorante">
+      -->
+      <span class="logo-seal" aria-hidden="true">☕</span>
+      <span class="logo-text">Caffè Ciaia</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#chi-siamo">Chi siamo</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#recensioni">Recensioni</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <a href="#" id="btnPrenota" class="btn-prenota" target="_blank" rel="noopener">Chiamaci</a>
+    <button class="mobile-menu-btn" id="mobileMenu" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+        <div class="hero-content">
+      <span class="hero-kicker" id="heroKicker">Caffè a Bari</span>
+      <h1 id="heroTitle">Un caffè<br>genuino e accogliente</h1>
+      <p id="heroDesc">Descrizione del tuo caffè.</p>
+      <div class="hero-actions">
+        <a href="#" id="btnHeroPrenota" class="btn-hero btn-primary" target="_blank" rel="noopener">Chiamaci</a>
+        <a href="#menu" class="btn-hero btn-outline">Guarda il menu</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filosofia / Chi Siamo -->
+  <section class="section" id="chi-siamo">
+    <div class="filosofia-grid reveal">
+      <div class="filosofia-text">
+        <span class="section-kicker han" id="filosofiaKicker">☕</span>
+        <h2 id="filosofiaTitolo">La nostra<br>filosofia</h2>
+        <p id="filosofiaTesto">Nella cucina del nostro chef, la tradizione incontra la creatività.</p>
+        <div class="filosofia-signature" id="filosofiaFirma">Nome dello Chef</div>
+      </div>
+      <div class="filosofia-photos">
+        <img class="foto-principale" id="fotoPrincipale" src="photos/sala-1.png" alt="Sala del ristorante con archi decorativi">
+        <img class="foto-secondaria" id="fotoSecondaria" src="photos/sala-2.png" alt="Interno con tavolo apparecchiato">
+              </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section menu-section" id="menu">
+    <div class="section-header reveal">
+      <span class="section-kicker" id="menuKicker">☕</span>
+      <h2 class="section-title" id="menuTitolo">Le nostre specialità</h2>
+      <p class="section-subtitle" id="menuSubtitle">Un percorso che cambia con il meglio del giorno.</p>
+    </div>
+
+    <div class="menu-categories reveal" id="menuCategories">
+      <!-- Le categorie vengono generate da JS -->
+    </div>
+    
+    <!-- I menu per categoria vengono generati da JS -->
+    <div id="menuContainer"></div>
+  </section>
+
+  <!-- Recensioni -->
+  <section class="section reviews-section" id="recensioni">
+    <div class="section-header reveal">
+      <span class="section-kicker">★</span>
+      <h2 class="section-title">Cosa dicono di noi</h2>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      <!-- Le recensioni vengono generate da JS -->
+    </div>
+  </section>
+
+  <!-- Contatti / Mappa -->
+  <section class="section contatti-section" id="contatti">
+    <div class="section-header reveal">
+      <span class="section-kicker">📍</span>
+      <h2 class="section-title">Dove siamo</h2>
+    </div>
+    <div class="contatti-wrapper">
+      <div class="contatti-cards">
+        <div class="contatti-card indirizzo-card reveal">
+          <div class="card-header">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span class="card-title">Indirizzo</span>
+          </div>
+          <div class="contact-line" id="contattiIndirizzo">
+            <span>Via Esempio, 123 · 00100 Città, Italia</span>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span id="contattiTelefono">+39 06 123 4567</span>
+          </div>
+          <div class="contact-note" id="contattiNota">Prenotazione consigliata.</div>
+        </div>
+
+        <div class="contatti-card orari-card reveal">
+          <div class="card-header">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="card-title">Orari di apertura</span>
+          </div>
+          <div id="contattiOrari">
+            <!-- Le righe orari vengono generate da JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrapper reveal">
+        <iframe id="mappaIframe"
+          src="https://www.google.com/maps?q=Caff%C3%A8+Ciaia+Bari&output=embed"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa del caffè">
+        </iframe>
+        <div class="map-address-overlay">
+          Largo Ignazio Ciaia, 1-2<br>
+          70125 Bari (BA), Italia
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo" id="footerLogo">Nome del Ristorante<br><small style="display:block;margin-top:4px;">ristorante</small></div>
+    <ul class="footer-links reveal">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#chi-siamo">Chi Siamo</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#recensioni">Recensioni</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <div class="footer-copy reveal" id="footerCopy">© 2025 Nome del Ristorante · Tutti i diritti riservati</div>
+  </footer>
+
+  <button class="view-toggle" id="viewToggle" title="Alterna vista mobile / desktop"></button>
+
+  <script>
+    /* =========================================
+       CONFIGURAZIONE CONTENUTI
+       Modifica solo questa sezione per adattare il sito a qualsiasi caffè.
+       ========================================= */
+    const CONFIG = {
+      // --- Identità del caffè ---
+      ristorante: {
+        nome: "Caffè Ciaia",
+        tipo: "Caffè & Pasticceria",
+        tagline: "Un caffè genuino e accogliente",
+        descrizione: "Caffè di quartiere con atmosfera casual e accogliente, adatto a chi lavora al laptop, gruppi, famiglie e chi cerca una pausa di qualità. Ampia scelta di caffetteria, pasticceria, panini e aperitivi. Alcolici, birra, vino. Locale accessibile in sedia a rotelle (ingresso, posti a sedere, bagni). Fascia di prezzo: circa 1–10 € a persona.",
+        chef: "Lo staff di Caffè Ciaia",
+        citta: "Bari",
+      },
+
+      // --- Link di prenotazione / contatto (telefono, nessuna prenotazione online) ---
+      linkPrenotazione: "tel:+390805428162",
+
+      // --- Immagini (nella cartella radice) ---
+      immagini: {
+        hero: "{11EBD091-049E-4D50-9B2E-75B757FCF681}.png",
+        logo: "",
+        fotoPrincipale: "{66A26384-B33D-4533-80FB-4BBA264B3004}.png",
+        fotoSecondaria: "{11EBD091-049E-4D50-9B2E-75B757FCF681}.png",
+      },
+
+      // --- Sezione "Chi Siamo" / Filosofia ---
+      filosofia: {
+        kicker: "☕",
+        titolo: "Caffè Ciaia<br>il tuo caffè di quartiere",
+        testo: "Un caffè in un'atmosfera casual e accogliente, ideale per colazioni veloci, pause lavoro e aperitivi in gruppo. Caffetteria, pasticceria, panini e aperitivi, con attenzione alle opzioni vegetariane e vegane. Locale completamente accessibile in sedia a rotelle.",
+        firma: "Lo staff di Caffè Ciaia",
+      },
+
+      // --- Menu (menu del caffè) ---
+      menu: {
+        kicker: "☕",
+        titolo: "Le nostre proposte",
+        sottotitolo: "Caffè, croissant e aperitivo, ogni giorno.",
+        categorie: ["Caffetteria", "Pasticceria", "Panini", "Aperitivo", "Bibite", "Altro"],
+
+        caffetteria: [
+          { nome: "Espresso", prezzo: "1,00" },
+          { nome: "Caffè macchiato", prezzo: "1,30" },
+          { nome: "Cappuccino", prezzo: "1,50" },
+          { nome: "Cappuccino con latte vegetale", prezzo: "1,80", descrizione: "Latte di avena, soia o mandorla" },
+          { nome: "Caffè latte", prezzo: "1,80" },
+          { nome: "Macchiato freddo", prezzo: "1,50" },
+          { nome: "Caffè shakerato", prezzo: "1,80" },
+          { nome: "Tè verde cinese", prezzo: "1,80" },
+        ],
+
+        pasticceria: [
+          { nome: "Cornetto vuoto", prezzo: "1,20" },
+          { nome: "Cornetto alla crema", prezzo: "1,50" },
+          { nome: "Cornetto vegano", prezzo: "1,80", descrizione: "Senza uova né latticini" },
+          { nome: "Croissant alla marmellata", prezzo: "1,60" },
+          { nome: "Croissant vegano", prezzo: "1,90", descrizione: "Senza uova né latticini" },
+          { nome: "Torta della casa", prezzo: "3,50", descrizione: "Fetta, gusto del giorno" },
+        ],
+
+        panini: [
+          { nome: "Panino prosciutto e formaggio", prezzo: "3,50" },
+          { nome: "Panino con tonno", prezzo: "4,00" },
+          { nome: "Toast misto", prezzo: "3,00" },
+          { nome: "Toast prosciutto e formaggio", prezzo: "3,20" },
+        ],
+
+        aperitivo: [
+          { nome: "Aperol Spritz", prezzo: "5,00", descrizione: "Prosecco, Aperol, soda" },
+          { nome: "Spritz bianco", prezzo: "5,00" },
+          { nome: "Campari soda", prezzo: "4,50" },
+          { nome: "Calice di vino bianco", prezzo: "4,00" },
+          { nome: "Calice di vino rosso", prezzo: "4,00" },
+        ],
+
+        bibite: [
+          { nome: "Acqua minerale 50 cl", prezzo: "1,20" },
+          { nome: "Acqua minerale 1 L", prezzo: "1,80" },
+          { nome: "Coca Cola 33 cl", prezzo: "1,80" },
+          { nome: "Fanta 33 cl", prezzo: "1,80" },
+          { nome: "Sprite 33 cl", prezzo: "1,80" },
+          { nome: "Spremità d'arancia", prezzo: "2,50" },
+        ],
+
+        altro: [
+          { nome: "Coperto", prezzo: "1,10" },
+        ],
+      },
+
+      // --- Recensioni (basate sulle recensioni Google del locale) ---
+      recensioni: [
+        {
+          stelle: 5,
+          autore: "Monika Wasilewska",
+          ruolo: "Local Guide",
+          recensioni: 23,
+          foto: 10,
+          data: "un anno fa",
+          testo: "A wonderful place! I stop by every time I’m walking around the city. Delicious, genuine Aperol!",
+          prezzo: "1-10 €",
+          voti: { cibo: 5, servizio: 5, ambiente: 5 },
+        },
+        {
+          stelle: 5,
+          autore: "Guglielmo Genovesi",
+          ruolo: "Local Guide",
+          recensioni: 123,
+          foto: 53,
+          data: "8 anni fa",
+          testo: "Il proprietario è un ragazzo molto educato e disponibile. Il locale è aperto dal mattino molto presto, alle 6,30 è già aperto con la macchina del caffè in pressione.",
+        },
+        {
+          stelle: 5,
+          autore: "Fanny Binetti",
+          ruolo: null,
+          recensioni: 2,
+          foto: 1,
+          data: "5 anni fa",
+          testo: "Ragazzi simpatici e cordiali, caffè ottimo e prezzi top, consigliato :)",
+        },
+        {
+          stelle: 5,
+          autore: "Mariantonietta Arces",
+          ruolo: "Local Guide",
+          recensioni: 135,
+          foto: 504,
+          data: "1 mese fa",
+          testo: "They have vegan croissants and plant based milk which is positive",
+          voti: { cibo: 3 },
+        },
+        {
+          stelle: 5,
+          autore: "Giovanni Beltrami",
+          ruolo: null,
+          recensioni: 1,
+          foto: 0,
+          data: "6 anni fa",
+          testo: "Un bel bar, caffè veramente buono, personale educato e gentile.",
+        },
+        {
+          stelle: 5,
+          autore: "softing di edoardo gallo",
+          ruolo: "Local Guide",
+          recensioni: 36,
+          foto: 1,
+          data: "5 anni fa",
+          testo: "Ottimo caffe e servizio.",
+        },
+      ],
+
+      // --- Contatti ---
+      contatti: {
+        kicker: "Contatti",
+        titolo: "Dove siamo",
+        indirizzo: "Largo Ignazio Ciaia, 1-2<br>70125 Bari (BA), Italia",
+        telefono: "080 542 8162",
+        nota: "Prenotazioni direttamente telefonicamente. Nessuna prenotazione online disponibile.",
+        orari: [
+          { giorno: "Lunedì", orario: "06:30 – 20:00", chiuso: false },
+          { giorno: "Martedì", orario: "06:30 – 20:00", chiuso: false },
+          { giorno: "Mercoledì", orario: "06:30 – 20:00", chiuso: false },
+          { giorno: "Giovedì", orario: "06:30 – 20:00", chiuso: false },
+          { giorno: "Venerdì", orario: "06:30 – 21:00", chiuso: false },
+          { giorno: "Sabato", orario: "07:00 – 21:00", chiuso: false },
+          { giorno: "Domenica", orario: "07:30 – 14:00", chiuso: false },
+        ],
+        mappaEmbed: "https://www.google.com/maps?q=Caff%C3%A8+Ciaia+Bari&output=embed",
+      },
+
+      // --- Footer ---
+      footer: {
+        testoCopyright: "Tutti i diritti riservati",
+      },
+    };
+
+    /* =========================================
+       FUNZIONI DI RENDERING
+       ========================================= */
+
+    // Applica i testi del caffè agli elementi statici
+    function applicaTestiStatici() {
+      const r = CONFIG.ristorante;
+
+      document.title = `${r.nome} | Caffè`;
+      document.querySelector('meta[name="description"]').content = `${r.nome} - ${r.tagline}`;
+
+      // Navbar
+      const logoImg = document.querySelector('.logo img');
+      if (logoImg && CONFIG.immagini.logo) logoImg.src = CONFIG.immagini.logo;
+      if (logoImg) logoImg.alt = `Logo ${r.nome}`;
+
+      document.getElementById('btnPrenota').href = CONFIG.linkPrenotazione;
+      document.getElementById('btnPrenota').textContent = "Chiamaci";
+
+      // Hero
+      document.getElementById('heroKicker').textContent = "Caffè a " + r.citta;
+      document.getElementById('heroTitle').innerHTML = `${r.tagline}<br>nel cuore di ${r.citta}`;
+      document.getElementById('heroDesc').textContent = r.descrizione;
+      document.getElementById('btnHeroPrenota').href = CONFIG.linkPrenotazione;
+      document.getElementById('btnHeroPrenota').textContent = "Chiamaci";
+      if (CONFIG.immagini.hero) {
+        const heroBg = document.getElementById('heroBg');
+        if (heroBg) heroBg.style.backgroundImage = `url('${CONFIG.immagini.hero}')`;
+      }
+
+      // Filosofia
+      document.getElementById('filosofiaKicker').textContent = CONFIG.filosofia.kicker;
+      document.getElementById('filosofiaTitolo').innerHTML = CONFIG.filosofia.titolo;
+      document.getElementById('filosofiaTesto').textContent = CONFIG.filosofia.testo;
+      document.getElementById('filosofiaFirma').textContent = CONFIG.filosofia.firma;
+
+      const foto1 = document.getElementById('fotoPrincipale');
+      const foto2 = document.getElementById('fotoSecondaria');
+      if (foto1 && CONFIG.immagini.fotoPrincipale) foto1.src = CONFIG.immagini.fotoPrincipale;
+      if (foto2 && CONFIG.immagini.fotoSecondaria) foto2.src = CONFIG.immagini.fotoSecondaria;
+
+      // Menu header
+      document.getElementById('menuKicker').textContent = CONFIG.menu.kicker;
+      document.getElementById('menuTitolo').textContent = CONFIG.menu.titolo;
+      document.getElementById('menuSubtitle').textContent = CONFIG.menu.sottotitolo;
+
+      // Footer
+      document.getElementById('footerLogo').innerHTML = `
+        <span class="footer-seal" aria-hidden="true">☕</span>
+        <span>${r.nome}<br><small>${r.tipo}</small></span>`;
+      document.getElementById('footerCopy').textContent = `© ${new Date().getFullYear()} ${r.nome} · ${r.citta} · ${CONFIG.footer.testoCopyright}`;
+    }
+
+    // Genera le schede del menu per categoria
+    function generaMenu() {
+      const container = document.getElementById('menuContainer');
+      const categoriesNav = document.getElementById('menuCategories');
+      const cats = CONFIG.menu.categorie;
+
+      // Crea i bottoni categoria
+      cats.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.className = `menu-tab${i === 0 ? ' active' : ''}`;
+        btn.dataset.category = cat;
+        btn.textContent = cat;
+        categoriesNav.appendChild(btn);
+      });
+
+      // Mappa nome categoria (visibile nei tab) → chiave oggetto in CONFIG.menu
+      const catToKey = {
+        Caffetteria: 'caffetteria',
+        Pasticceria: 'pasticceria',
+        Panini: 'panini',
+        Aperitivo: 'aperitivo',
+        Bibite: 'bibite',
+        Altro: 'altro',
+      };
+
+      // Foto di categoria: quando esiste una foto dedicata usa quella,
+      // altrimenti ripiega sulle immagini disponibili in cartella.
+      const fotoMap = {
+        caffetteria: CONFIG.immagini.fotoPrincipale,
+        pasticceria: CONFIG.immagini.fotoSecondaria,
+        panini: CONFIG.immagini.fotoPrincipale,
+        aperitivo: CONFIG.immagini.fotoSecondaria,
+        bibite: CONFIG.immagini.fotoPrincipale,
+        altro: CONFIG.immagini.fotoSecondaria,
+      };
+
+      // Crea le griglie per ogni categoria
+      cats.forEach((cat, i) => {
+        const key = catToKey[cat] || cat.toLowerCase();
+        const piatti = CONFIG.menu[key] || [];
+        const grid = document.createElement('div');
+        grid.className = `menu-grid menu-card reveal${i === 0 ? ' active' : ''}`;
+        grid.dataset.category = cat;
+
+        let currentSotto = null;
+        const itemsHtml = piatti.map(p => {
+          let sottoHtml = '';
+          if (p.sottocategoria && p.sottocategoria !== currentSotto) {
+            currentSotto = p.sottocategoria;
+            sottoHtml = `<div class="menu-sottocategoria">${p.sottocategoria}</div>`;
+          }
+          const descHtml = p.descrizione ? `<div class="menu-desc">${p.descrizione}</div>` : '';
+          return `
+            ${sottoHtml}
+            <div class="menu-item">
+              <div class="menu-item-top">
+                <div class="menu-name">${p.nome}${p.speciale ? ' <span class="menu-star">✦</span>' : ''}</div>
+                <div class="menu-dots"></div>
+                <div class="menu-price">€${p.prezzo}</div>
+              </div>
+              ${descHtml}
+            </div>
+          `;
+        }).join('');
+
+        grid.innerHTML = `
+          <div class="menu-card-photo">
+            <img src="${fotoMap[key] || CONFIG.immagini.fotoPrincipale}" alt="${cat}" loading="lazy">
+            <div class="menu-card-caption">Selezione delle migliori proposte di ${cat.toLowerCase()}.</div>
+          </div>
+          <div class="menu-card-list">
+            <div class="menu-card-kicker">${cat}</div>
+            ${itemsHtml}
+          </div>
+        `;
+        container.appendChild(grid);
+      });
+
+      // Logica tab
+      const tabs = document.querySelectorAll('.menu-tab');
+      const grids = document.querySelectorAll('.menu-grid[data-category]');
+
+      const showCategory = (cat) => {
+        tabs.forEach(t => t.classList.remove('active'));
+        grids.forEach(g => {
+          const isActive = g.dataset.category === cat;
+          g.classList.toggle('active', isActive);
+        });
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tab.classList.add('active');
+          showCategory(tab.dataset.category);
+        });
+      });
+
+      // Mostra la prima categoria all'avvio
+      showCategory(cats[0]);
+    }
+
+    // Iniziali dell'autore per l'avatar
+    function inizialiAutore(nome) {
+      return nome.split(/\s+/).map(p => p[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+    }
+
+    // Genera le recensioni
+    function generaRecensioni() {
+      const grid = document.getElementById('reviewsGrid');
+      CONFIG.recensioni.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = `review-card reveal`;
+
+        const stelle = '★'.repeat(r.stelle) + '☆'.repeat(5 - r.stelle);
+
+        const badgeHtml = r.ruolo ? `<span class="review-badge">${r.ruolo}</span>` : '';
+        const conteggi = [];
+        if (r.recensioni != null) conteggi.push(`${r.recensioni} recensioni`);
+        if (r.foto != null && r.foto > 0) conteggi.push(`${r.foto} foto`);
+        const sottotitoloHtml = conteggi.length
+          ? `<span class="review-author-sub">${badgeHtml} ${conteggi.join(' · ')}</span>`
+          : (badgeHtml ? `<span class="review-author-sub">${badgeHtml}</span>` : '');
+
+        const prezzoHtml = r.prezzo
+          ? `<div class="review-meta"><span class="review-meta-label">Prezzo a persona</span><span class="review-meta-value">${r.prezzo}</span></div>`
+          : '';
+
+        let votiHtml = '';
+        if (r.voti) {
+          const parti = [];
+          if (r.voti.cibo != null) parti.push(`<span class="review-voto">Cibo <b>${r.voti.cibo}</b></span>`);
+          if (r.voti.servizio != null) parti.push(`<span class="review-voto">Servizio <b>${r.voti.servizio}</b></span>`);
+          if (r.voti.ambiente != null) parti.push(`<span class="review-voto">Ambiente <b>${r.voti.ambiente}</b></span>`);
+          if (parti.length) votiHtml = `<div class="review-voti">${parti.join('')}</div>`;
+        }
+
+        const dataHtml = r.data ? `<span class="review-meta"><span class="review-meta-value">${r.data}</span></span>` : '';
+
+        card.innerHTML = `
+          <div class="review-header">
+            <div class="review-stars">${stelle}</div>
+            ${prezzoHtml}
+            ${dataHtml}
+          </div>
+          <div class="review-text">${r.testo}</div>
+          ${votiHtml}
+          <div class="review-actions">
+            <button class="review-btn" aria-label="Mi piace"> Mi piace</button>
+            <button class="review-btn" aria-label="Condividi"> Condividi</button>
+          </div>
+          <div class="review-author">
+            <div class="review-avatar">${inizialiAutore(r.autore)}</div>
+            <div class="review-author-info">
+              <span class="review-author-name">${r.autore}</span>
+              ${sottotitoloHtml}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Genera contatti e orari
+    function generaContatti() {
+      document.getElementById('contattiIndirizzo').innerHTML = CONFIG.contatti.indirizzo;
+      document.getElementById('contattiTelefono').textContent = CONFIG.contatti.telefono;
+      document.getElementById('contattiNota').textContent = CONFIG.contatti.nota;
+
+      const orariEl = document.getElementById('contattiOrari');
+      CONFIG.contatti.orari.forEach(o => {
+        const row = document.createElement('div');
+        row.className = `orario-row${o.chiuso ? ' chiuso' : ''}`;
+        row.innerHTML = `<span>${o.giorno}</span><span>${o.orario}</span>`;
+        orariEl.appendChild(row);
+      });
+
+      const iframe = document.getElementById('mappaIframe');
+      if (iframe && CONFIG.contatti.mappaEmbed) iframe.src = CONFIG.contatti.mappaEmbed;
+    }
+
+    /* =========================================
+       INIZIALIZZAZIONE
+       ========================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      applicaTestiStatici();
+      generaMenu();
+      generaRecensioni();
+      generaContatti();
+
+      // Reveal on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Mobile menu toggle
+      const btn = document.getElementById('mobileMenu');
+      const links = document.getElementById('navLinks');
+      btn.addEventListener('click', () => {
+        const isFlex = links.style.display === 'flex';
+        links.style.display = isFlex ? 'none' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '100%';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = 'rgba(15,12,9,0.98)';
+        links.style.padding = '24px';
+        links.style.gap = '20px';
+      });
+
+      // View switcher
+      const viewToggle = document.getElementById('viewToggle');
+      const applyView = (view) => {
+        document.body.classList.toggle('force-mobile', view === 'mobile');
+        document.body.classList.toggle('force-desktop', view === 'desktop');
+        if (links) links.style.cssText = '';
+        if (view === 'mobile') {
+          viewToggle.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg><span>Vista: cellulare</span>';
+        } else {
+          viewToggle.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg><span>Vista: computer</span>';
+        }
+        try { localStorage.setItem('viewMode', view); } catch(e) {}
+      };
+      let savedView = 'desktop';
+      try { savedView = localStorage.getItem('viewMode') || 'desktop'; } catch(e) {}
+      applyView(savedView);
+      viewToggle.addEventListener('click', () => {
+        const next = document.body.classList.contains('force-mobile') ? 'desktop' : 'mobile';
+        applyView(next);
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
