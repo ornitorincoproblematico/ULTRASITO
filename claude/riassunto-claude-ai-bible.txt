@@ -1,0 +1,77 @@
+Claude AI Bible — Riassunto in punti efficaci
+=============================================
+
+1. FONDAMENTA
+- Claude e' un LLM di Anthropic, costruito su Constitutional AI (principi scritti usati dal modello per autocritica), RLHF, architettura transformer. Carattere: helpful, harmless, honest.
+- Famiglia di modelli: Opus 4.8 (il piu' capace, ragionamento lungo e task ad alto rischio), Sonnet 4.6 (workhorse bilanciato — default consigliato), Haiku 4.5 (veloce/economico per estrazione, classificazione, throughput alto).
+- Contesto: finestra fino a 200K+ token; multimodale (testo + immagini/documenti).
+- Capacita' chiave: extended thinking, prompt caching, vision, tool use, computer use, streaming.
+
+2. POSIZIONAMENTO VS CONCORRENTI
+- I principali assistenti sono tutti capaci; i gap sono piu' stretti del marketing.
+- Differenziali di Claude: approccio safety-first (Constitutional AI), forte su ragionamento e coding, ecosistema profondo per agenti/automazioni (Skills, MCP, Agent SDK, Claude Code).
+
+3. PIANI E ACCOUNT
+- Free (limiti, per imparare), Pro (entry paid, sblocca feature avanzate), Max (piu' uso + accesso anticipato), Team (org piccole), Enterprise (SSO, compliance, admin).
+- Chat subscription != API: billing separato, pagare l'uno non copre l'altro.
+- Account API separato, con chiavi da gestire come segreti, spend caps, workspaces.
+
+4. PROMPTING COME MESTIERE
+- Prompt = istruzione + contesto + esempi + formato desiderato.
+- Zero-shot (default), few-shot (esempi per pattern idiosincratici), role, chain-of-thought, extended thinking per problemi difficili.
+- Temperature: bassa per estrazione/code, alta per brainstorming.
+- Regola d'oro: il primo output e' una bozza, non un verdetto — iterare.
+
+5. PROGETTI, MEMORIA, KNOWLEDGE
+- Projects: workspace con istruzioni condivise + file di riferimento → continuita' tra conversazioni.
+- Memory: preferenze e contesto persistente (dipende dal prodotto/impostazioni).
+- RAG: recuperare documenti rilevanti e fornirli al modello per risposte grounded su materiale privato/aggiornato.
+
+6. ARTIFACTS E OUTPUT LUNGO
+- Artifacts = pannello dedicato accanto alla chat per documenti, codice, app, diagrammi — visualizzabili, editabili, riutilizzabili.
+
+7. SUPERFICI CLAUDE
+- Apps: desktop, web, mobile, voce.
+- Cowork (research preview): ambiente desktop power-user con file system locale, connettori, task schedulati, skills — Claude come coworker.
+- Claude in Chrome (beta): agente di navigazione browser con guardrail su azioni sensibili.
+- Claude in Excel (beta): agente spreadsheet dentro Excel, scrive formule, spiega in cella.
+- Computer use: controllo del computer come un umano (schermo, mouse, tastiera) — potente e rischioso, con conferme.
+
+8. BUILDER'S TOOLKIT
+- Claude Code: CLI agentic coding nel terminale; legge/edita file, esegue comandi, multi-step. CLAUDE.md (convenzioni progetto) + settings.json (permessi allow/deny, hooks) + slash commands.
+- Skills: SKILL.md (front matter name/description + istruzioni) → capacita' riutilizzabile invocata on demand. Appendice C: 4 template pronti.
+- Plugins & Marketplaces: bundle di comandi, skills, hooks, MCP per condividere setup di team.
+- MCP (Model Context Protocol): standard aperto per connettere Claude a tool/dati esterni. Architettura host/client/server; tools, resources, prompts. Ricette Appendice D (filesystem, GitHub, DB, Slack, Google Workspace, web search). Sicurezza: prompt injection, least privilege, credenziali in env var, confused deputy.
+
+9. DEVELOPER PLATFORM
+- API: Messages API, multi-turn, streaming, prompt caching, Batch API, rate limits/retry/error handling, cost control.
+- Claude Agent SDK: loop agente, tool, sessioni/memoria, permessi/guardrail, subagenti/orchestrazione, locale vs deployato.
+- Tool use: round trip (modello decide → codice esegue → risultato torna), schema design, chiamate parallele, error handling.
+- Vision: pattern di uso immagini + tool use.
+- Agent design: agent vs workflow; 6 pattern di progettazione; reliability engineering; evals/monitoring; budget di thinking per step; failure modes e blast radius; shipping blueprint.
+
+10. PLAYBOOK PER INDUSTRIE (12 settori)
+- Ogni caso: agent fa la parte meccanica/voluminosa, l'umano tiene giudizio, verifica, responsabilita'.
+- Thread trasversali: (1) divisione del lavoro meccanico vs giudizio; (2) prodotto giusto dipende dalla forma del lavoro, non dal prestigio del tool (web app + prompt standardizzati possono battere setup fancy); (3) valore reale = spostare persone su lavoro ad alto valore (non tagliare); (4) verifica sempre; (5) progettare workflow dove verificare e' economico (citazioni, grounding, flag di incertezza).
+- Esempi: law firm (citazioni fonte), clinica (note + firma medico), contabilita', real estate (prompt standardizzati), manifattura (API + vision + tool use, flag incertezza), supporto (draft-assist con citazioni), newsroom (solo materiale fornito, mai generare fatti), nonprofit (Pro + Cowork, raddoppio grant).
+
+11. LIMITI, RISCHI, FUTURO ONESTO
+- Limiti strutturali: niente conoscenza real-time senza tool; niente garanzia di accuratezza fattuale; niente identita' persistente tra conversazioni separate; niente comprensione di conseguenze reali; non deterministico (variazione tra risposte).
+- Hallucination: output naturale di un sistema ottimizzato per plausibilita', non verita' — concentrata su fatti specifici (citazioni, numeri, nomi, eventi recenti/niche). Difese: grounding su fonti fornite, verifica dei specifics, chiedere di mostrare il lavoro e flaggare incertezza, dare permesso di dire "non so".
+- Privacy/security: postura in 3 layer — minimizzazione dati, conoscere le regole proprie/org, tier adeguato alla sensibilita'. Verificare specifics su docs.claude.com.
+- Over-automation: il pericolo di rimuovere l'umano perche' "non trova mai errori" — il valore e' nella coda (errori rari catastrofici). Misurare il reviewer per costo del peggior errore non catturato. Tiering: automazione totale per casi triviali, umano per consequenziali/ambigui/alto rischio. Atrofia delle skill.
+- IP & disclosure: output e' bozza di cui prendi responsabilita'; review originalita' per uso commerciale; disclosure dove conta (aspettative ragionevoli di chi si affida).
+- Futuro: direzioni chiare (context window piu' grandi, agenti piu' capaci, integrazione tool piu' profonda, inferenza piu' economica) + speculazione etichettata. Previsione piu' confidente: il bisogno di verifica e ownership umana delle conseguenze non scompare con la scala.
+- Restare aggiornati: non inseguire ogni feature; investire in skill durature (giudizio, verifica, istruzione chiara); una sola fonte di verita' per fatti che invecchiano (docs.claude.com, support.claude.com); usare i tool su lavoro reale; revisitare workflow ogni trimestre.
+
+12. APPENDICI
+- A Glossario: agent, API, artifact, batch, beta, CLAUDE.md, computer use, connector, Constitutional AI, context window, Cowork, embeddings, extended thinking, few-shot, fine-tuning, function calling, hallucination, Haiku/Opus/Sonnet, hook, inference, LLM, marketplace, MCP, memory, model, multimodal, parameter, plugin, Pro/Max/Team/Enterprise/Free plan, project, prompt, prompt caching/engineering/injection, RAG, rate limit, reasoning, RLHF, skill/SKILL.md, streaming, system prompt, temperature, token, tool use, training, transformer, vision, workspace, zero-shot.
+- B Prompt Library: prompt pronti per writing/editing, analysis/research, coding, business/strategy, marketing, productivity/email, learning/teaching, data/spreadsheets, agents/automation.
+- C Skill Templates: 4 SKILL.md completi (meeting-notes, brand-voice, weekly-report, clean-data).
+- D MCP Server Recipes: filesystem, GitHub, Postgres, Slack, Google Workspace, web search — con JSON config e safety note.
+- E Settings Reference: account, custom instructions, privacy, Cowork, Claude Code (settings.json illustrativo), API keys.
+- F FAQ: domande comuni (prezzi, model choice, privacy, job replacement, offline, accuratezza, business use, chat vs API, Cowork, Code, MCP, skill, limiti, immagini/docs, web browse, context window, beginner path, memoria, differenze competitor, safety, azioni per conto terzi, refusals, fonti aggiornate).
+- G Further Resources: fonti ufficiali (docs, support, dev reference, release notes, responsible-use, announcements) + come leggere fonti terze (data, verify specifics, notice who pays, demo vs result, prefer honesty).
+
+MESSAGGIO CENTRALE DEL LIBRO
+Claude e' uno strumento potente e in rapido miglioramento; il valore duraturo non e' nella capability grezza ma nel giudizio di chi lo dirige: sapere cosa delegare, costruire la verifica per reflex, trattare il tempo liberato come opportunita' di fare lavoro migliore (non solo meno), e rispettare i limiti. La curva della capability e quella della responsabilita' crescono insieme.

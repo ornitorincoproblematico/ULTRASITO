@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giantòn Bar & Food — Bar & Caffetteria a Bari</title>
+<meta name="description" content="Giantòn Bar & Food: caffetteria, colazione, pranzo e aperitivi a Bari. Corso Benedetto Croce, 7, 70125 Bari BA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F2E8;
+  --bg-alt: #EFE7D7;
+  --surface: #FFFFFF;
+  --text: #2B241B;
+  --text-muted: #6B5D4A;
+  --primary: #6B3F1F;
+  --primary-dark: #4A2A12;
+  --accent: #C89B3C;
+  --border: #E0D4BC;
+  --star: #D4A017;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(43,36,27,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1510;
+    --bg-alt: #231C14;
+    --surface: #2B231A;
+    --text: #F2E8D5;
+    --text-muted: #C4B49A;
+    --primary: #C89B3C;
+    --primary-dark: #E0B257;
+    --accent: #E8C07A;
+    --border: #3E3326;
+    --shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1510;
+  --bg-alt: #231C14;
+  --surface: #2B231A;
+  --text: #F2E8D5;
+  --text-muted: #C4B49A;
+  --primary: #C89B3C;
+  --primary-dark: #E0B257;
+  --accent: #E8C07A;
+  --border: #3E3326;
+  --shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+h1,h2,h3 { font-family: 'Playfair Display', serif; margin-top: 0; line-height: 1.2; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+p { margin: 0 0 1rem; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1180px; margin: 0 auto; }
+.brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+.nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: var(--text); font-weight: 500; }
+.nav-links a:hover { color: var(--primary); text-decoration: none; }
+.menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text); }
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: block; }
+}
+
+/* Hero */
+.hero { padding: 70px 0 50px; text-align: center; }
+.hero .tag { display: inline-block; background: var(--bg-alt); color: var(--primary); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-bottom: 18px; letter-spacing: .04em; text-transform: uppercase; }
+.hero p { color: var(--text-muted); max-width: 620px; margin: 0 auto 28px; font-size: 1.1rem; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: .95rem; border: none; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+
+/* Sections */
+section { padding: 70px 0; }
+.section-title { text-align: center; margin-bottom: 40px; }
+.section-title .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
+.section-title p { color: var(--text-muted); max-width: 600px; margin: 8px auto 0; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.feature { background: var(--surface); padding: 28px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.feature .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--primary); }
+.feature h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.feature p { color: var(--text-muted); font-size: .95rem; margin: 0; }
+
+/* Menu */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.menu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.menu-card h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 10px; }
+.menu-card ul { list-style: none; padding: 0; margin: 0; }
+.menu-card li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: .95rem; }
+.menu-card li:last-child { border-bottom: none; }
+.menu-card .price { color: var(--accent); font-weight: 600; }
+
+/* Reviews */
+.reviews-summary { text-align: center; margin-bottom: 30px; }
+.reviews-summary .big { font-size: 3rem; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; }
+.reviews-summary .stars { color: var(--star); font-size: 1.4rem; letter-spacing: 2px; }
+.reviews-summary .count { color: var(--text-muted); font-size: .95rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.review { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+.review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-alt); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+.review-name { font-weight: 600; }
+.review-meta { color: var(--text-muted); font-size: .85rem; }
+.review-stars { color: var(--star); margin: 4px 0 8px; letter-spacing: 1px; }
+.review-text { color: var(--text); font-size: .95rem; flex: 1; }
+.review-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag { background: var(--bg-alt); color: var(--text-muted); padding: 3px 10px; border-radius: 999px; font-size: .78rem; }
+
+/* Info / Contact */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.info-card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.15rem; }
+.info-card p { color: var(--text-muted); margin: 4px 0; font-size: .95rem; }
+.info-card ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.info-card li { color: var(--text-muted); font-size: .92rem; padding: 3px 0; }
+.map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-top: 24px; }
+.map iframe { width: 100%; height: 320px; border: 0; }
+
+/* Footer */
+footer { background: var(--bg-alt); padding: 40px 0 20px; margin-top: 40px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 24px; }
+footer h4 { color: var(--primary); margin-bottom: 10px; }
+footer p, footer a { color: var(--text-muted); font-size: .92rem; }
+footer .copy { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="#home">Giantòn</a>
+    <button class="menu-toggle" aria-label="Apri menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#recensioni">Recensioni</a></li>
+      <li><a href="#info">Info</a></li>
+      <li><a href="tel:+393281530541">Chiama</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <span class="tag">Bar & Food · Bari</span>
+      <h1>Giantòn Bar & Food</h1>
+      <p>Caffetteria, colazione, pranzo e aperitivi nel cuore di Bari. Un ambiente accogliente, un caffè di qualità e la cura del dettaglio per ogni momento della giornata.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:+393281530541">Chiama ora</a>
+        <a class="btn btn-outline" href="#menu">Scopri il menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servizi">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">I nostri servizi</div>
+        <h2>Tutto per la tua giornata</h2>
+        <p>Dalla colazione al pranzo, dall'aperitivo alla pausa caffè: Giantòn è il tuo punto di riferimento a Bari.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal">
+          <div class="icon" aria-hidden="true">☕</div>
+          <h3>Caffetteria</h3>
+          <p>Caffè di qualità, cappuccini, bevande fresche e tutto quello che serve per una pausa perfetta.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="icon" aria-hidden="true">🥐</div>
+          <h3>Colazione</h3>
+          <p>Cornetti artigianali, vegani e ai quattro cereali, accompagnati da un ottimo caffè.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="icon" aria-hidden="true">🍽️</div>
+          <h3>Pranzo</h3>
+          <p>Primi, panini farciti, piadine, insalate e molto altro per la tua pausa pranzo.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="icon" aria-hidden="true">🍷</div>
+          <h3>Aperitivo</h3>
+          <p>Alcolici, vino, birra e assaggi per un aperitivo in compagnia, in un ambiente casual e tranquillo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">Menu</div>
+        <h2>Le nostre proposte</h2>
+        <p>Qualità e varietà per ogni gusto, dal dolce al salato.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <h3>Colazione</h3>
+          <ul>
+            <li><span>Caffè espresso</span><span class="price">1,20 €</span></li>
+            <li><span>Cappuccino</span><span class="price">1,50 €</span></li>
+            <li><span>Cornetto classico</span><span class="price">1,30 €</span></li>
+            <li><span>Cornetto vegano</span><span class="price">1,60 €</span></li>
+            <li><span>Cornetto 4 cereali</span><span class="price">1,60 €</span></li>
+          </ul>
+        </div>
+        <div class="menu-card reveal">
+          <h3>Pranzo</h3>
+          <ul>
+            <li><span>Primi del giorno</span><span class="price">6-8 €</span></li>
+            <li><span>Panini farciti</span><span class="price">4-6 €</span></li>
+            <li><span>Piadine</span><span class="price">5-7 €</span></li>
+            <li><span>Insalate</span><span class="price">6-8 €</span></li>
+            <li><span>Pasto veloce</span><span class="price">5-9 €</span></li>
+          </ul>
+        </div>
+        <div class="menu-card reveal">
+          <h3>Bevande & Aperitivi</h3>
+          <ul>
+            <li><span>Birra</span><span class="price">3-5 €</span></li>
+            <li><span>Vino</span><span class="price">4-6 €</span></li>
+            <li><span>Cocktail / Alcolici</span><span class="price">6-8 €</span></li>
+            <li><span>Bevande analcoliche</span><span class="price">2-4 €</span></li>
+            <li><span>Caffè freddo al limone</span><span class="price">2,50 €</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recensioni">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">Recensioni</div>
+        <h2>Cosa dicono i nostri clienti</h2>
+        <p>Oltre 4.7 stelle su Google, grazie alla qualità e all'accoglienza del nostro staff.</p>
+      </div>
+      <div class="reviews-summary">
+        <div class="big">4.7</div>
+        <div class="stars" aria-label="4.7 su 5 stelle">★★★★★</div>
+        <div class="count">Basato su recensioni Google</div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">AM</div>
+            <div>
+              <div class="review-name">Angela Monno</div>
+              <div class="review-meta">3 mesi fa · 11 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Mi ha servito una giovane donna gentilissima, mi ha saputo consigliare una bevanda fresca al limone senza zucchero per dissetarmi dal caldo estremo di questi giorni. Ambiente pulito e breve conversazione piacevole.</p>
+          <div class="review-tags"><span class="tag">Cibo: 5</span><span class="tag">Servizio: 5</span><span class="tag">Ambiente: 5</span></div>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">TG</div>
+            <div>
+              <div class="review-name">Tammacco Giovanni</div>
+              <div class="review-meta">2 mesi fa · Local Guide · 95 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Niente male come bar, ed è uno dei pochi con un buon caffè qualità prezzo..!!</p>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">LS</div>
+            <div>
+              <div class="review-name">Lawrence Squire</div>
+              <div class="review-meta">un anno fa · Local Guide · 64 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Super cute server Michaela was wonderful! Great value food and pastries and coffee. Perfect stop before travelling onwards.</p>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">AC</div>
+            <div>
+              <div class="review-name">anna barbara cisternino</div>
+              <div class="review-meta">1 mese fa · 11 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Ottimo rapporto qualità prezzo. Cortesia, ospitalità e pulizia.</p>
+          <div class="review-tags"><span class="tag">Cibo: 5</span><span class="tag">Servizio: 5</span><span class="tag">Ambiente: 5</span></div>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">AD</div>
+            <div>
+              <div class="review-name">Annalisa De Ruvo</div>
+              <div class="review-meta">2 anni fa · Local Guide · 39 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Luogo accogliente, il titolare è giovane, simpatico e gentile ed ha mostrato tanta disponibilità nell'accontentare il cliente. Economico, il caffè è ottimo; il bar offre varie alternative per la colazione e la pausa pranzo. Ambiente ospitale.</p>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">MR</div>
+            <div>
+              <div class="review-name">miriam ranieri</div>
+              <div class="review-meta">5 anni fa · Local Guide · 41 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Locale ben posizionato a ridosso della nuova stazione di Bari centrale e corso Benedetto Croce, nella zona bene delle nuove costruzioni in chiave architettonica moderna. Il bar dal design accattivante ti stuzzica col suo menu di breakfast.</p>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">EP</div>
+            <div>
+              <div class="review-name">Enzo Pappa</div>
+              <div class="review-meta">2 anni fa · Local Guide · 70 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Qualità prezzo eccellente... una colazione con i fiocchi con cornetti vegani e ai quattro cereali, dal pranzo con varie scelte di primi, panini farciti, piadine, insalate e tanto altro. Da poco fanno anche consegna a domicilio.</p>
+          <div class="review-tags"><span class="tag">Cibo: 5</span><span class="tag">Servizio: 5</span><span class="tag">Ambiente: 5</span></div>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">AP</div>
+            <div>
+              <div class="review-name">Alma Paczko</div>
+              <div class="review-meta">3 anni fa · 5 recensioni · 4 foto</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Our server had a really bubbly personality, which really made my family's morning. The pastries were all fresh and delicious and the coffee was excellent!</p>
+        </article>
+        <article class="review reveal">
+          <div class="review-header">
+            <div class="avatar" aria-hidden="true">FB</div>
+            <div>
+              <div class="review-name">Francesco Brunetti</div>
+              <div class="review-meta">7 anni fa · 4 recensioni</div>
+            </div>
+          </div>
+          <div class="review-stars" aria-label="5 su 5">★★★★★</div>
+          <p class="review-text">Locale molto gradevole, vastissima scelta di cibi e bevande di ottima qualità, personale gentilissimo e super professionale, sempre pronto e disponibile a soddisfare ogni esigenza della clientela. Vivamente consigliato!</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" style="background: var(--bg-alt);">
+    <div class="container">
+      <div class="section-title">
+        <div class="eyebrow">Informazioni</div>
+        <h2>Vieni a trovarci</h2>
+        <p>Siamo a due passi dalla stazione di Bari Centrale.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Indirizzo</h3>
+          <p>Corso Benedetto Croce, 7</p>
+          <p>70125 Bari BA</p>
+          <a href="https://maps.google.com/?q=Corso+Benedetto+Croce+7+Bari" target="_blank" rel="noopener">Apri su Google Maps →</a>
+        </div>
+        <div class="info-card">
+          <h3>Contatti</h3>
+          <p>Telefono: <a href="tel:+393281530541">+39 328 153 0541</a></p>
+          <p>Asporto · Consumazione sul posto</p>
+        </div>
+        <div class="info-card">
+          <h3>Servizi</h3>
+          <ul>
+            <li>✓ Tavoli accessibili in sedia a rotelle</li>
+            <li>✓ Asporto e consumo sul posto</li>
+            <li>✓ Ottimo caffè</li>
+            <li>✓ Colazione, brunch, pranzo</li>
+            <li>✓ Servizio al tavolo</li>
+            <li>✓ Toilette</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Ambiente & pagamenti</h3>
+          <ul>
+            <li>✓ Ambiente casual e tranquillo</li>
+            <li>✓ Accetta prenotazioni</li>
+            <li>✓ Carte di credito e debito</li>
+            <li>✓ Pagamenti mobile NFC</li>
+            <li>✓ Parcheggio gratuito in strada</li>
+            <li>✓ Cani ammessi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Mappa Giantòn Bar & Food" src="https://www.google.com/maps?q=Corso+Benedetto+Croce+7,+Bari&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Giantòn Bar & Food</h4>
+        <p>Caffetteria, colazione, pranzo e aperitivi a Bari.</p>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <p><a href="tel:+393281530541">+39 328 153 0541</a></p>
+        <p>Corso Benedetto Croce, 7<br>70125 Bari BA</p>
+      </div>
+      <div>
+        <h4>Orari</h4>
+        <p>Lunedì - Domenica<br>Aperto tutti i giorni</p>
+      </div>
+    </div>
+    <div class="copy">© 2025 Giantòn Bar & Food. Tutti i diritti riservati.</div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+</script>
+</body>
+</html>
