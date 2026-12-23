@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osteria Sottile — Cucina italiana contemporanea, Firenze</title>
+<meta name="description" content="Osteria Sottile: cucina di stagione a Firenze. Menù degustazione in cinque tempi, vigne proprie e una cantina di oltre trecento etichette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#14231b;
+  --pine-2:#1d2f24;
+  --cream:#f2ede0;
+  --cream-2:#e7dfcb;
+  --gold:#c2a24a;
+  --wine:#7c2f3a;
+  --ink:#11201a;
+  --paper:#f6f2e8;
+  --muted:#6f6a5c;
+  --line:rgba(20,35,27,.14);
+  --serif:'Playfair Display', Georgia, serif;
+  --sans:'Karla', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav :focus-visible,.hero :focus-visible,.band :focus-visible,.menu-card-top :focus-visible,footer :focus-visible{outline-color:var(--cream)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0;letter-spacing:.2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--wine);font-weight:600;margin:0 0 18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(18,29,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(194,162,74,.25)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{font-family:var(--serif);font-size:22px;color:var(--cream);letter-spacing:.5px}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--cream-2);text-decoration:none;font-size:14px;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--pine)!important;padding:11px 22px;border-radius:2px;font-weight:600;letter-spacing:.02em}
+.nav-cta:hover{background:var(--cream)!important}
+.menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:24px;cursor:pointer}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--pine) 0%,var(--pine-2) 100%);color:var(--cream);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 82% 10%,rgba(194,162,74,.16),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,80px);align-items:center;padding:clamp(64px,10vw,120px) 0 clamp(48px,6vw,80px);position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,7vw,86px);letter-spacing:0}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lede{font-size:clamp(17px,1.5vw,20px);color:var(--cream-2);max-width:44ch;margin:26px 0 34px}
+.hero-eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 22px}
+
+/* the menu-as-hero object */
+.menu-card{background:var(--paper);color:var(--ink);border-radius:4px;border:1px solid rgba(194,162,74,.4);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.menu-card-top{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line);background:var(--pine);color:var(--cream)}
+.menu-card-top .t{font-family:var(--serif);font-size:20px}
+.menu-card-top .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.menu-list{list-style:none;margin:0;padding:6px 26px 22px}
+.menu-list li{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.menu-list li:last-child{border-bottom:0}
+.menu-list .course{font-family:var(--serif);font-style:italic;color:var(--wine);font-size:15px;min-width:78px}
+.menu-list .dish{font-size:16px;font-weight:500}
+.menu-list .dish small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.menu-list .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-5px)}
+.menu-list .price{color:var(--gold);font-weight:600;font-size:15px}
+.menu-card-foot{padding:18px 26px;background:var(--cream-2);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink)}
+.menu-card-foot strong{font-family:var(--serif);font-size:26px;color:var(--pine)}
+
+/* section base */
+section{padding:clamp(60px,9vw,110px) 0}
+.sec-head{max-width:620px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,4.2vw,48px)}
+.rule{width:56px;height:2px;background:var(--gold);margin:0 0 22px;border:0}
+
+/* dishes grid */
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px)}
+.dish{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.dish:hover{transform:translateY(-6px);box-shadow:0 26px 44px -26px rgba(20,35,27,.5)}
+.dish .ph{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--pine-2)}
+.dish .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.02);transition:transform .8s ease}
+.dish:hover .ph img{transform:scale(1.06)}
+.dish .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,27,.05),rgba(124,47,58,.28));mix-blend-mode:multiply}
+.dish .body{padding:22px}
+.dish .body h3{font-size:20px}
+.dish .body p{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:10px}
+
+/* wine / dark band */
+.band{background:var(--pine);color:var(--cream)}
+.band .sec-head h2{color:var(--cream)}
+.band .eyebrow{color:var(--gold)}
+.band .rule{background:var(--gold)}
+.band .lead{color:var(--cream-2);max-width:52ch}
+.bottle-row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px}
+.bottle{border:1px solid rgba(194,162,74,.25);border-radius:4px;padding:26px 22px;background:var(--pine-2);transition:border-color .3s}
+.bottle:hover{border-color:var(--gold)}
+.bottle .name{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.bottle .reg{font-size:13px;color:var(--gold);letter-spacing:.06em}
+.bottle .note{font-size:14px;color:var(--cream-2);margin-top:14px;line-height:1.6}
+
+/* visit / info */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+.info-photo{aspect-ratio:5/4;border-radius:4px;overflow:hidden;background:var(--pine-2);position:relative}
+.info-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.02)}
+.hours{list-style:none;margin:26px 0 0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li span:first-child{color:var(--muted)}
+.hours li.closed span:last-child{color:var(--wine);font-weight:600}
+.addr{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.addr small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted)}
+
+/* reservation */
+.resv{background:var(--cream-2)}
+.resv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+.resv h2{font-size:clamp(30px,4vw,44px)}
+.resv p{color:var(--muted);max-width:42ch}
+.form{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3vw,34px);box-shadow:0 24px 50px -30px rgba(20,35,27,.4)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:3px;font-family:var(--sans);font-size:15px;background:var(--paper);color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,162,74,.2)}
+.btn{width:100%;background:var(--pine);color:var(--cream);border:0;padding:16px;border-radius:3px;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:background .25s}
+.btn:hover{background:var(--wine)}
+.form-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+.msg{display:none;font-size:14px;background:rgba(194,162,74,.18);border:1px solid var(--gold);color:var(--pine);padding:12px;border-radius:3px;margin-top:14px}
+
+/* footer */
+footer{background:var(--pine);color:var(--cream-2);padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.foot-grid h4{font-family:var(--serif);color:var(--cream);font-size:18px;margin:0 0 14px}
+.foot-grid a{display:block;text-decoration:none;color:var(--cream-2);font-size:14px;padding:5px 0;transition:color .2s}
+.foot-grid a:hover{color:var(--gold)}
+.foot-brand{font-family:var(--serif);font-size:26px;color:var(--cream)}
+.foot-brand span{color:var(--gold)}
+.foot-tag{color:var(--cream-2);font-size:14px;max-width:34ch;margin:14px 0 0}
+.foot-bottom{border-top:1px solid rgba(194,162,74,.2);margin-top:44px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.foot-bottom .back{color:var(--gold);text-decoration:none}
+
+@media (max-width:900px){
+  .hero-grid,.info-grid,.resv-grid,.foot-grid{grid-template-columns:1fr}
+  .dishes{grid-template-columns:repeat(2,1fr)}
+  .bottle-row{grid-template-columns:repeat(2,1fr)}
+  .nav-links{position:absolute;top:74px;left:0;right:0;background:var(--pine);flex-direction:column;padding:20px;gap:6px;visibility:hidden;transform:translateY(-140%);transition:transform .35s ease,visibility 0s .35s;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+  .nav-links.open{visibility:visible;transform:translateY(0);transition:transform .35s ease,visibility 0s}
+  .nav-links a{display:block;padding:12px 0}
+  .menu-toggle{display:block}
+}
+@media (max-width:560px){
+  .dishes{grid-template-columns:1fr}
+  .bottle-row{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Principale">
+  <div class="wrap nav-inner">
+    <div class="brand">Osteria <span>Sottile</span></div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#menu">Menù</a></li>
+      <li><a href="#cantine">Cantine</a></li>
+      <li><a href="#visita">Visita</a></li>
+      <li><a href="#prenota" class="nav-cta">Prenota un tavolo</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-eyebrow">Cucina di stagione · Firenze</p>
+      <h1>La tavola, <em>raccontata</em><br>in cinque tempi.</h1>
+      <p class="lede">Un menù che cambia con l'orto. Prodotti delle vigne e dei mercati fiorentini, servizio lento, cantina che guarda più ai terroir che ai vini famosi.</p>
+      <a href="#prenota" class="btn" style="width:auto;padding:15px 30px;display:inline-block">Prenota un tavolo</a>
+      <a href="#menu" style="display:inline-block;margin-left:16px;text-decoration:none;color:var(--gold);font-size:14px;letter-spacing:.04em">Guarda il menù del giorno ↓</a>
+    </div>
+    <div class="menu-card" role="region" aria-label="Menù del giorno">
+      <div class="menu-card-top">
+        <div class="t">Menù del giorno</div>
+        <div class="k">5 tempi</div>
+      </div>
+      <ul class="menu-list">
+        <li><span class="course">Antipasto</span><span class="dish">Tartufo nero di Borgotaro, burro e pane ai ceci<small>fornai di casa</small></span><span class="dots"></span><span class="price">28</span></li>
+        <li><span class="course">Primo</span><span class="dish">Cappelletti in brodo di carne e funghi di stagione</span><span class="dots"></span><span class="price">26</span></li>
+        <li><span class="course">Secondo</span><span class="dish">Agnello di Pienza, carciofi e finocchietto</span><span class="dots"></span><span class="price">42</span></li>
+        <li><span class="course">Contorno</span><span class="dish">Verdure grigliate dell'orto, olio nuovo e pomodori secchi</span><span class="dots"></span><span class="price">12</span></li>
+        <li><span class="course">Dolce</span><span class="dish">Ricotta di pecora, miele di castagno e nocciola</span><span class="dots"></span><span class="price">16</span></li>
+      </ul>
+      <div class="menu-card-foot">
+        <div>Menù completo<br><span style="font-size:12px">degustazione · 7 portate</span></div>
+        <strong>€ 95</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <hr class="rule">
+      <p class="eyebrow">Le portate</p>
+      <h2>Ciò che l'orto ci dà, stasera.</h2>
+      <p style="color:var(--muted);margin:18px 0 0">Ogni portata è pensata attorno al prodotto del giorno. Il menù si aggiorna a ogni servizio e non è mai uguale a quello della sera precedente.</p>
+    </div>
+    <div class="dishes">
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1414230458302-93f5e5254555?auto=format&fit=crop&w=700&q=70" alt="Primo piatto di pasta fresca" loading="lazy"></div>
+        <div class="body"><span class="tag">Primi</span><h3>Pasta & Brodi</h3><p>Pasta fresca tirata al mattarello, brodi di cottura e funghi di stagione raccolti al mattino.</p></div>
+      </article>
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1544025122-863641a98f81?auto=format&fit=crop&w=700&q=70" alt="Secondo piatto di carne" loading="lazy"></div>
+        <div class="body"><span class="tag">Secondi</span><h3>Carni & Tagli</h3><p>Agnello, fegatini e carni di allevamenti a filiera corta, cotti lentamente e serviti con le erbe dell'orto.</p></div>
+      </article>
+      <article class="dish">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1551024506-0b5c9b2b6b22?auto=format&fit=crop&w=700&q=70" alt="Dolce al piatto" loading="lazy"></div>
+        <div class="body"><span class="tag">Dolci</span><h3>La dispensa dolce</h3><p>Miele, frutta secca e latte di capra: dolci che chiudono senza appesantire, accompagnati da un digestivo.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cantine">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:680px">
+      <p class="eyebrow">La cantina</p>
+      <h2>Trecento etichette, una scelta precisa.</h2>
+      <p class="lead">Puntiamo sui terroir e sui vignaioli piccoli, con spazio alle bollicine di metodo classico e a una sezione di vini naturali. Il sommelier accompagna la degustazione su richiesta.</p>
+    </div>
+    <div class="bottle-row">
+      <div class="bottle"><div class="name">Chardonnay</div><div class="reg">Franciacorta</div><p class="note">Perlage fine, note di mela e nocciola. Perfetto con le portate di pesce e la ricotta.</p></div>
+      <div class="bottle"><div class="name">Nebbiolo</div><div class="reg">Alto Piemonte</div><p class="note">Rosso di grande struttura, tannino vellutato. Il compagno ideale dell'agnello alla brace.</p></div>
+      <div class="bottle"><div class="name">Vermentino</div><div class="reg">Toscana</div><p class="note">Fresco e salino, con un finale di erbe marine. Da abbinare a crudi e antipasti di mare.</p></div>
+      <div class="bottle"><div class="name">Passito</div><div class="reg">Maremma</div><p class="note">Vino dolce da meditazione, uve passite al sole. Chiusura di servizio e digestivi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="info-photo"><img src="https://images.unsplash.com/photo-1517248135467-4c71ebe3f14a?auto=format&fit=crop&w=900&q=70" alt="La sala del ristorante" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Dove trovarci</p>
+        <h2 class="addr">Via delle Lanterne 4<small>Firenze, Italia · 50122</small></h2>
+        <p style="color:var(--muted);max-width:42ch">In una corte silenziosa ai margini del centro storico, a due passi dalla stazione. Tavolo in sala o all'aperto in stagione.</p>
+        <ul class="hours">
+          <li class="closed"><span>Lunedì</span><span>Chiuso</span></li>
+          <li><span>Martedì – Venerdì</span><span>19:00 – 23:30</span></li>
+          <li><span>Sabato</span><span>12:30 – 14:30 · 19:00 – 23:30</span></li>
+          <li><span>Domenica</span><span>12:30 – 15:30</span></li>
+        </ul>
+        <a href="tel:+390550000000" style="display:inline-block;margin-top:22px;font-family:var(--serif);font-size:20px;text-decoration:none;color:var(--pine);border-bottom:2px solid var(--gold);padding-bottom:2px">+39 055 000 0000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resv" id="prenota">
+  <div class="wrap resv-grid">
+    <div>
+      <p class="eyebrow">Prenotazioni</p>
+      <h2>Un tavolo, il tuo nome.</h2>
+      <p style="margin-top:18px">Ti richiamiamo per confermare la disponibilità. Per gruppi di oltre sei persone o eventi privati, scrivici a <a href="mailto:tavolo@osteriasottile.it" style="color:var(--wine)">tavolo@osteriasottile.it</a>.</p>
+      <p style="margin-top:26px;font-size:13px;color:var(--muted)">Cancellazione gratuita entro 24 ore.<br>I menù degustazione sono consigliati con preavviso.</p>
+    </div>
+    <form class="form" id="resvForm" novalidate>
+      <div class="frow">
+        <div class="field"><label for="name">Nome</label><input id="name" name="name" type="text" placeholder="Il tuo nome" required></div>
+        <div class="field"><label for="guests">Ospiti</label><select id="guests" name="guests"><option>2 persone</option><option>3 persone</option><option>4 persone</option><option>5 persone</option><option>6+ (contattaci)</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label for="date">Data</label><input id="date" name="date" type="date" required></div>
+        <div class="field"><label for="time">Orario</label><select id="time" name="time"><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+      </div>
+      <div class="field"><label for="phone">Telefono</label><input id="phone" name="phone" type="tel" placeholder="+39 ..." required></div>
+      <button class="btn" type="submit">Richiedi la prenotazione</button>
+      <div class="msg" id="msg" role="status" aria-live="polite">Grazie — ti richiameremo entro pochi minuti per confermare la disponibilità.</div>
+      <p class="form-note">I dati servono solo a gestire la prenotazione.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Osteria <span>Sottile</span></div>
+        <p class="foot-tag">Cucina di stagione, Firenze. Prodotti di filiera, cantina di terroir, servizio lento.</p>
+      </div>
+      <div>
+        <h4>Naviga</h4>
+        <a href="#menu">Menù</a>
+        <a href="#cantine">Cantine</a>
+        <a href="#visita">Dove siamo</a>
+        <a href="#prenota">Prenota</a>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <a href="tel:+390550000000">+39 055 000 0000</a>
+        <a href="mailto:tavolo@osteriasottile.it">tavolo@osteriasottile.it</a>
+        <a href="#">Seguici su Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Osteria Sottile · P.IVA 00000000000</span>
+      <a class="back" href="../index.html">← Torna all'elenco dei siti</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),n=document.getElementById('navlinks');
+  function setMenu(open){n.classList.toggle('open',open);t.setAttribute('aria-expanded',open);t.setAttribute('aria-label',open?'Chiudi menu':'Apri menu')}
+  t.addEventListener('click',function(){setMenu(n.classList.contains('open')?false:true)});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);if(window.matchMedia('(max-width:900px)').matches){t.focus()}})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){setMenu(false);t.focus()}});
+  var d=document.getElementById('date');d.min=new Date().toISOString().split('T')[0];
+  document.getElementById('resvForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target;
+    if(!f.name.value.trim()||!f.phone.value.trim()||!f.date.value){
+      f.querySelectorAll('input[required]').forEach(function(i){if(!i.value.trim())i.style.borderColor='var(--wine)';else i.style.borderColor=''});
+      document.getElementById('msg').style.display='block';
+      document.getElementById('msg').textContent='Compila nome, telefono e data per completare la richiesta.';
+      document.getElementById('msg').style.background='rgba(124,47,58,.14)';
+      document.getElementById('msg').style.borderColor='var(--wine)';
+      return;
+    }
+    document.getElementById('msg').style.display='block';
+    document.getElementById('msg').style.background='rgba(194,162,74,.18)';
+    document.getElementById('msg').style.borderColor='var(--gold)';
+    document.getElementById('msg').textContent='Grazie '+f.name.value.split(' ')[0]+' — ti richiameremo per confermare la prenotazione del '+f.date.value+'.';
+  });
+})();
+</script>
+</body>
+</html>

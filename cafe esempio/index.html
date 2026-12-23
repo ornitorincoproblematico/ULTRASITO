@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaffa — Caffè di specialità, Torino</title>
+<meta name="description" content="Kaffa: torrefazione artigianale e bar di specialità a Torino. Monorigini di stagione, latte di mandorla e dolci di casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#2a1c15;
+  --espresso-2:#3a2a20;
+  --marigold:#e08a1e;
+  --marigold-2:#f2a53a;
+  --marigold-deep:#8a5a0e;
+  --cream:#f6ede1;
+  --latte:#efe3d2;
+  --ink:#241a13;
+  --muted:#6a5c4e;
+  --line:rgba(42,28,21,.14);
+  --display:'Amatic SC', cursive;
+  --body:'Cabin', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.roasts :focus-visible,.cta :focus-visible,.roasts .btn:focus-visible{outline-color:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.9;margin:0;letter-spacing:1px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,52px)}
+.tag{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--marigold-deep)}
+
+/* top bar */
+.topbar{background:var(--espresso);color:var(--cream);font-size:13px;letter-spacing:.04em}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
+.topbar a{color:var(--marigold-2);text-decoration:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(246,237,225,.9);backdrop-filter:blur(10px);border-bottom:2px solid var(--espresso)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{font-family:var(--display);font-size:34px;color:var(--espresso);letter-spacing:2px}
+.brand b{color:var(--marigold-deep)}
+.nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--espresso);position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--marigold);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--marigold);color:var(--espresso)!important;padding:10px 22px;border-radius:999px;font-weight:700}
+.nav-cta::after{display:none}
+.nav-cta:hover{background:var(--espresso)!important;color:var(--cream)!important}
+.menu-toggle{display:none;background:none;border:2px solid var(--espresso);color:var(--espresso);font-size:18px;width:44px;height:44px;border-radius:999px;cursor:pointer}
+
+/* hero */
+.hero{background:var(--espresso);color:var(--cream);position:relative;overflow:hidden}
+.hero .wrap{padding:clamp(60px,8vw,110px) clamp(20px,5vw,52px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,80px);align-items:center}
+.hero h1{font-size:clamp(64px,11vw,150px);letter-spacing:2px;color:var(--cream)}
+.hero h1 .k{color:var(--marigold)}
+.hero .sub{font-size:clamp(16px,1.6vw,20px);color:var(--latte);max-width:46ch;margin:20px 0 32px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(246,237,225,.08);border:1px solid rgba(246,237,225,.18);padding:9px 18px;border-radius:999px;font-size:13px;letter-spacing:.06em;margin-bottom:26px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 4px rgba(224,138,30,.25)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--marigold);color:var(--espresso);text-decoration:none;font-weight:700;font-size:15px;padding:15px 28px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(224,138,30,.6)}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+.btn.ghost:hover{background:var(--cream);color:var(--espresso)}
+
+/* brew ticket */
+.ticket{background:var(--cream);color:var(--espresso);border-radius:14px;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(2deg)}
+.ticket::before{content:"";position:absolute;left:14px;right:14px;top:-12px;height:24px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(42,28,21,.15) 14px 20px)}
+.tk-head{display:flex;justify-content:space-between;align-items:center;padding:24px 26px 14px;border-bottom:2px dashed var(--line)}
+.tk-head .lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold-deep)}
+.tk-head .no{font-family:var(--display);font-size:30px;color:var(--espresso)}
+.tk-body{padding:10px 26px 22px}
+.tk-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+.tk-row:last-child{border-bottom:0}
+.tk-row .n{font-family:var(--display);font-size:26px}
+.tk-row .d{font-size:14px;color:var(--muted);max-width:20ch;text-align:right}
+.tk-row .p{font-weight:700;color:var(--marigold-deep)}
+.tk-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:var(--latte);border-radius:0 0 14px 14px;font-size:13px;font-weight:600}
+.tk-foot .big{font-family:var(--display);font-size:28px}
+
+/* marquee strip */
+.strip{background:var(--marigold);color:var(--espresso);overflow:hidden;white-space:nowrap;padding:14px 0}
+.strip span{display:inline-block;font-family:var(--display);font-size:26px;letter-spacing:2px;animation:mq 22s linear infinite}
+.strip:hover span{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* section base */
+section{padding:clamp(56px,9vw,104px) 0}
+.sec-head{max-width:600px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(44px,6vw,76px);letter-spacing:1px;margin:6px 0 0}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+
+/* menu list */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,80px)}
+.menu-col h3{font-size:34px;color:var(--marigold);margin:0 0 18px;letter-spacing:1px}
+.mrow{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.mrow .nm{font-weight:700;font-size:17px}
+.mrow .nm small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.mrow .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.mrow .pr{font-weight:700;font-size:17px;color:var(--marigold-deep);min-width:44px;text-align:right}
+.mrow .mk{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
+.mrow .mk-d{background:var(--marigold)}
+.mrow .mk-l{background:var(--espresso)}
+.mrow .mk-v{background:#6f7d46}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* roasts */
+.roasts{background:var(--espresso);color:var(--cream)}
+.roasts .sec-head h2{color:var(--cream)}
+.roasts .sec-head p{color:var(--latte)}
+.roast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.roast{background:var(--espresso-2);border:1px solid rgba(246,237,225,.12);border-radius:12px;padding:26px;transition:transform .3s ease,border-color .3s}
+.roast:hover{transform:translateY(-6px);border-color:var(--marigold)}
+.roast .o{width:52px;height:52px;border-radius:50%;background:var(--marigold);color:var(--espresso);display:grid;place-items:center;font-family:var(--display);font-size:26px;margin-bottom:18px}
+.roast h3{font-size:32px;color:var(--cream);letter-spacing:1px}
+.roast .origin{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold-2);font-weight:700;margin:4px 0 14px}
+.roast p{font-size:14.5px;color:var(--latte);margin:0}
+
+/* sweets */
+.sweet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sweet{background:#fff;border:2px solid var(--espresso);border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.sweet:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:8px 8px 0 var(--espresso)}
+.sweet .ph{aspect-ratio:1/1;overflow:hidden;background:var(--latte)}
+.sweet .ph img{width:100%;height:100%;object-fit:cover}
+.sweet .b{padding:16px 18px 20px}
+.sweet .b h3{font-size:26px;letter-spacing:.5px}
+.sweet .b .pr{font-weight:700;color:var(--marigold-deep);font-size:15px}
+.sweet .b p{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+/* hours / info */
+.visit{background:var(--latte)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.visit h2{font-size:clamp(44px,5.5vw,68px)}
+.visit .addr{font-weight:700;font-size:19px;margin:18px 0 4px}
+.visit .addr small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.hours{list-style:none;margin:22px 0 0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours li.off span:last-child{color:var(--marigold-deep);font-weight:700}
+.badge-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.badge{background:#fff;border:2px solid var(--espresso);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700}
+.visit-photo{border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 50px -30px rgba(42,28,21,.5)}
+.visit-photo img{width:100%;height:100%;object-fit:cover}
+
+/* cta band */
+.cta{background:var(--marigold);color:var(--espresso);text-align:center}
+.cta h2{font-size:clamp(52px,8vw,110px);letter-spacing:2px}
+.cta p{max-width:46ch;margin:16px auto 30px;font-size:18px}
+.cta .btn{background:var(--espresso);color:var(--cream)}
+.cta .btn:hover{box-shadow:0 14px 28px -12px rgba(42,28,21,.5)}
+
+/* footer */
+footer{background:var(--espresso);color:var(--latte);padding:54px 0 34px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.foot-brand{font-family:var(--display);font-size:40px;color:var(--cream);letter-spacing:2px}
+.foot-brand b{color:var(--marigold)}
+.foot-grid h3{color:var(--cream);font-family:var(--body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 14px}
+.foot-grid a{display:block;text-decoration:none;color:var(--latte);font-size:14px;padding:5px 0;transition:color .2s}
+.foot-grid a:hover{color:var(--marigold)}
+.foot-bottom{border-top:1px solid rgba(246,237,225,.15);margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#a5947f}
+.foot-bottom .back{color:var(--marigold-2);text-decoration:none}
+
+@media (max-width:900px){
+  .hero-grid,.visit-grid,.foot-grid{grid-template-columns:1fr}
+  .menu,.roast-grid{grid-template-columns:1fr}
+  .roast-grid{gap:16px}
+  .sweet-grid{grid-template-columns:repeat(2,1fr)}
+  .ticket{transform:rotate(0);margin-top:20px}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;padding:18px 24px;gap:4px;transform:translateY(-150%);transition:transform .3s ease,visibility 0s .3s;visibility:hidden;box-shadow:0 20px 40px -12px rgba(0,0,0,.3);border-bottom:2px solid var(--espresso)}
+  .nav-links.open{transform:translateY(0);visibility:visible;transition:transform .3s ease,visibility 0s}
+  .nav-links li{padding:6px 0}
+  .menu-toggle{display:block}
+}
+@media (max-width:520px){.sweet-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .strip span{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Orari: Lun–Ven 7:30–18:30 · Sab–Dom 8:30–20:00</span><a href="tel:+390110000000">Prenota · +39 011 000 0000</a></div></div>
+
+<nav aria-label="Principale">
+  <div class="wrap nav-inner">
+    <div class="brand">Kaf<b>fa</b></div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#menù">Menù</a></li>
+      <li><a href="#torrefazioni">Torrefazioni</a></li>
+      <li><a href="#dolci">Dolci</a></li>
+      <li><a href="#dove">Dove siamo</a></li>
+      <li><a href="#prenota" class="nav-cta">Prenota</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Apri adesso · Torino</div>
+      <h1><span class="k">Ka</span>ffa<br>caffè di<br>specialità</h1>
+      <p class="sub">Torriamo in casa monorigini di stagione, servite nel bicchiere o da portare via. Latte di mandorla, dolci appena sfornati e un banco che non si affolla mai.</p>
+      <div class="hero-cta">
+        <a href="#menù" class="btn">Vedi il menù</a>
+        <a href="#dove" class="btn ghost">Dove siamo</a>
+      </div>
+    </div>
+    <div class="ticket" aria-label="Biglietto del barista">
+      <div class="tk-head"><span class="lbl">Ticket del giorno</span><span class="no">Nº 042</span></div>
+      <div class="tk-body">
+        <div class="tk-row"><span class="n">Flat white</span><span class="d">latte di mandorla · doppio</span><span class="p">4,50</span></div>
+        <div class="tk-row"><span class="n">V60 Kenya</span><span class="d">monorigine · filtro</span><span class="p">5,00</span></div>
+        <div class="tk-row"><span class="n">Cannolo</span><span class="d">ripieno del giorno</span><span class="p">3,50</span></div>
+      </div>
+      <div class="tk-foot"><span>Il banco di oggi</span><span class="big">€ 13,00</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><span>torrefazione artigianale&nbsp;·&nbsp;monorigini di stagione&nbsp;·&nbsp;latte di mandorla&nbsp;·&nbsp;dolci appena sfornati&nbsp;·&nbsp;torrefazione artigianale&nbsp;·&nbsp;monorigini di stagione&nbsp;·&nbsp;latte di mandorla&nbsp;·&nbsp;dolci appena sfornati&nbsp;·&nbsp;</span></div>
+
+<section id="menù">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Il banco</span>
+      <h2>Il menù</h2>
+      <p>Tutto fatto in casa, ogni mattina. Niente scorie, niente congelati: ciò che vedi è ciò che c'è.</p>
+    </div>
+    <div class="menu">
+      <div class="menu-col">
+        <h3>Caffè</h3>
+        <div class="mrow"><span class="mk mk-d" title="Di stagione" aria-hidden="true"></span><span class="nm">Espresso piccolo<small>monorigine di stagione</small></span><span class="dots"></span><span class="pr">2,50</span></div>
+        <div class="mrow"><span class="mk mk-l" title="Senza lattosio" aria-hidden="true"></span><span class="nm">Flat white<small>latte di mandorla o vaccino</small></span><span class="dots"></span><span class="pr">4,50</span></div>
+        <div class="mrow"><span class="mk mk-d" title="Di stagione" aria-hidden="true"></span><span class="nm">V60 monorigine<small>filtro · Kenya, Brasile o Etiopia</small></span><span class="dots"></span><span class="pr">5,00</span></div>
+        <div class="mrow"><span class="mk mk-l" title="Senza lattosio" aria-hidden="true"></span><span class="nm">Cold brew<small>18 ore in infusione</small></span><span class="dots"></span><span class="pr">5,00</span></div>
+        <div class="mrow"><span class="mk mk-l" title="Senza lattosio" aria-hidden="true"></span><span class="nm">Matcha o cacao<small>latte di mandorla</small></span><span class="dots"></span><span class="pr">4,50</span></div>
+      </div>
+      <div class="menu-col">
+        <h3>Da mangiare</h3>
+        <div class="mrow"><span class="mk mk-v" title="Vegetariano" aria-hidden="true"></span><span class="nm">Cannolo al forno<small>ripieno del giorno</small></span><span class="dots"></span><span class="pr">3,50</span></div>
+        <div class="mrow"><span class="mk mk-v" title="Vegetariano" aria-hidden="true"></span><span class="nm">Biscotto di frolla<small>frolla al burro · marmellata</small></span><span class="dots"></span><span class="pr">3,00</span></div>
+        <div class="mrow"><span class="mk mk-v" title="Vegetariano" aria-hidden="true"></span><span class="nm">Torta al limone<small>con panna montata</small></span><span class="dots"></span><span class="pr">4,00</span></div>
+        <div class="mrow"><span class="mk mk-v" title="Vegetariano" aria-hidden="true"></span><span class="nm">Focaccia al rosmarino<small>fornita dal forno del quartiere</small></span><span class="dots"></span><span class="pr">4,50</span></div>
+        <div class="mrow"><span class="mk mk-v" title="Vegetariano" aria-hidden="true"></span><span class="nm">Cappuccino della nonna<small>con biscotto</small></span><span class="dots"></span><span class="pr">4,00</span></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#e08a1e"></i> Di stagione</span>
+      <span><i style="background:#2a1c15"></i> Senza lattosio</span>
+      <span><i style="background:#6f7d46"></i> Vegetariano</span>
+    </div>
+  </div>
+</section>
+
+<section class="roasts" id="torrefazioni">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag" style="color:var(--marigold-2)">Torrefazioni</span>
+      <h2>In tostatura<br>questa settimana</h2>
+      <p>Rotazioni brevi, tostatura medio-chiara per preservare l'origine. Le buste si portano a casa.</p>
+    </div>
+    <div class="roast-grid">
+      <article class="roast">
+        <div class="o">A</div>
+        <h3>Kenya AA</h3>
+        <div class="origin">Monorigine · filtro</div>
+        <p>Note di lampone e sciroppo d'acero, corpo denso, acidità viva. Tostato ogni martedì.</p>
+      </article>
+      <article class="roast">
+        <div class="o">B</div>
+        <h3>Brasile Cerrado</h3>
+        <div class="origin">Blend · espresso</div>
+        <p>Cioccolato fondente e mandorla tostata, crema stabile. Il cuore del banco da colazione.</p>
+      </article>
+      <article class="roast">
+        <div class="o">C</div>
+        <h3>Etiopia Yirgacheffe</h3>
+        <div class="origin">Monorigine · filtro</div>
+        <p>Fiori di gelsomino e bergamotto, finale di tè nero. La nostra preferenza della stagione.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="dolci">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Il forno</span>
+      <h2>Dolci di casa</h2>
+      <p>La frolla e i dolci da banco escono dal forno alle 8 e alle 15. Quando finiscono, finiscono.</p>
+    </div>
+    <div class="sweet-grid">
+      <article class="sweet">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1558969483-f8b11871108c?auto=format&fit=crop&w=600&q=70" alt="Cannolo al forno" loading="lazy"></div>
+        <div class="b"><h3>Cannolo</h3><span class="pr">3,50</span><p>Ripieno del giorno, ricotta di pecora e cioccolato fondente.</p></div>
+      </article>
+      <article class="sweet">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1497633762280-c7d98b861f93?auto=format&fit=crop&w=600&q=70" alt="Torta al limone" loading="lazy"></div>
+        <div class="b"><h3>Torta al limone</h3><span class="pr">4,00</span><p>Spugna al burro e panna montata alla vaniglia di Polynésie.</p></div>
+      </article>
+      <article class="sweet">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1508737027454-4d8a1f417c9b?auto=format&fit=crop&w=600&q=70" alt="Biscotto di frolla" loading="lazy"></div>
+        <div class="b"><h3>Biscotto di frolla</h3><span class="pr">3,00</span><p>Frolla al burro con marmellata di frutti di bosco del produttore.</p></div>
+      </article>
+      <article class="sweet">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1517686469917-741d7933ba7e?auto=format&fit=crop&w=600&q=70" alt="Focaccia al rosmarino" loading="lazy"></div>
+        <div class="b"><h3>Focaccia</h3><span class="pr">4,50</span><p>Al rosmarino e olio nuovo, fornita dal forno del quartiere.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="dove">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="tag">Dove siamo</span>
+      <h2>In una corte<br>tranquilla di Torino</h2>
+      <p class="addr">Via della Ronda 14<small>10122 Torino, Italia</small></p>
+      <ul class="hours">
+        <li><span>Lunedì – Venerdì</span><span>7:30 – 18:30</span></li>
+        <li><span>Sabato</span><span>8:30 – 20:00</span></li>
+        <li><span>Domenica</span><span>8:30 – 20:00</span></li>
+        <li class="off"><span>L'angolo all'aperto</span><span>stagionale</span></li>
+      </ul>
+      <div class="badge-row">
+        <span class="badge">Wi-Fi gratuito</span>
+        <span class="badge">Da asporto</span>
+        <span class="badge">Cani benvenuti</span>
+      </div>
+      <div style="margin-top:28px"><a href="tel:+390110000000" class="btn" style="text-decoration:none">Prenota il tavolo</a></div>
+    </div>
+    <div class="visit-photo"><img src="https://images.unsplash.com/photo-1509042281754-4151335d7517?auto=format&fit=crop&w=800&q=70" alt="L'interno del bar Kaffa" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="cta" id="prenota">
+  <div class="wrap">
+    <span class="tag">Gruppi e piccoli eventi</span>
+    <h2 style="margin:8px 0 0">Riserva la corte</h2>
+    <p>Torrefazioni, piccoli eventi privati e gruppi fino a 12 persone. Scrivici e ti proponiamo tre opzioni di menù.</p>
+    <a href="mailto:corte@kaffa.coffee" class="btn">corte@kaffa.coffee</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Kaf<b>fa</b></div>
+        <p style="max-width:36ch;margin:14px 0 0;font-size:14px;color:var(--latte)">Caffè di specialità e torrefazioni artigianali a Torino. Monorigini di stagione, latte di mandorla, dolci di casa.</p>
+      </div>
+      <div>
+        <h3>Naviga</h3>
+        <a href="#menù">Menù</a>
+        <a href="#torrefazioni">Torrefazioni</a>
+        <a href="#dolci">Dolci</a>
+        <a href="#dove">Dove siamo</a>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <a href="tel:+390110000000">+39 011 000 0000</a>
+        <a href="mailto:ciao@kaffa.coffee">ciao@kaffa.coffee</a>
+        <a href="#">Seguici su Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Kaffa Caffè · P.IVA 00000000000</span>
+      <a class="back" href="../index.html">← Torna all'elenco dei siti</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),n=document.getElementById('navlinks');
+  function setMenu(open){n.classList.toggle('open',open);t.setAttribute('aria-expanded',open);t.setAttribute('aria-label',open?'Chiudi menu':'Apri menu')}
+  t.addEventListener('click',function(){setMenu(n.classList.contains('open')?false:true)});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);if(window.matchMedia('(max-width:900px)').matches){t.focus()}})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){setMenu(false);t.focus()}});
+})();
+</script>
+</body>
+</html>
